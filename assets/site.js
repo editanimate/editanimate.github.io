@@ -179,6 +179,7 @@ class FigurePlayback {
     this.observer.disconnect();
     this.request?.abort();
     for (const video of this.videos) {
+      video.setAttribute("aria-hidden", "true");
       const url = video.getAttribute("src");
       if (!url) continue;
       video.pause();
@@ -189,9 +190,6 @@ class FigurePlayback {
     this.target = target;
     this.videos = videos;
     this.entryTime = entryTime;
-    for (const video of videos) {
-      if (video.dataset.poster && !video.hasAttribute("poster")) video.poster = video.dataset.poster;
-    }
     this.request = null;
     this.sourcesReady = false;
     this.visible = false;
@@ -206,8 +204,9 @@ class FigurePlayback {
     this.request = new AbortController();
     const {signal} = this.request;
     const group = this.videos;
-    const fail = () => {
+    const fail = event => {
       if (signal.aborted) return;
+      event.currentTarget.setAttribute("aria-hidden", "true");
       this.failed = true;
       this.intent = false;
       this.status.textContent = "Video unavailable. Press Play to retry.";
@@ -216,6 +215,18 @@ class FigurePlayback {
     for (const video of group) {
       video.addEventListener("loadedmetadata", () => {
         if (this.entryTime) video.currentTime = Math.min(this.entryTime, video.duration);
+      }, {once: true, signal});
+      // Mobile players can clear their native poster while play() is still waiting for data.
+      video.addEventListener("playing", () => {
+        const reveal = () => {
+          if (!signal.aborted && !video.error) video.removeAttribute("aria-hidden");
+        };
+        if (typeof video.requestVideoFrameCallback === "function") {
+          const frame = video.requestVideoFrameCallback(reveal);
+          signal.addEventListener("abort", () => video.cancelVideoFrameCallback(frame), {once: true});
+        } else {
+          requestAnimationFrame(reveal);
+        }
       }, {once: true, signal});
       video.addEventListener("error", fail, {signal});
     }
@@ -227,7 +238,6 @@ class FigurePlayback {
       video.loop = true;
       video.preload = "auto";
       video.src = url;
-      video.load();
     }));
     if (signal.aborted) return;
     this.sourcesReady = true;

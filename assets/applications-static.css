@@ -16,6 +16,4 @@
 .application-input-still img { width: 110px; height: auto; border-radius: 4px; }
 .application-input-still figcaption { font-size: 13px; color: var(--muted); }
 .application-caption { margin-bottom: 10px; }
-video[data-poster] { display: none; }
-.static-poster { width: 100%; height: auto; border-radius: 4px; }
 .figure-tools { justify-content: flex-start; }

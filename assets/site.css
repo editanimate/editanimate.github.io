@@ -18,6 +18,10 @@ a { color: inherit; text-decoration: none; }
 a:hover { color: var(--violet); }
 :where(a,button,summary,[tabindex]):focus-visible { outline: 3px solid #7861cd; outline-offset: 3px; }
 img, video { max-width: 100%; display: block; }
+.clip-preview { display: grid; isolation: isolate; }
+.clip-preview > :is(img,video) { grid-area: 1 / 1; width: 100%; height: auto; }
+.clip-preview > img { z-index: 1; pointer-events: none; }
+.clip-preview > video:not([aria-hidden]) + img { visibility: hidden; }
 [hidden] { display: none !important; }
 .symbols, .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: fixed; top: 8px; left: 8px; transform: translateY(-150%); padding: 10px 16px; background: white; color: var(--ink); z-index: 9; }

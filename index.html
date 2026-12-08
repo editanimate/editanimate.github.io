@@ -24,11 +24,11 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=12">
+  <link rel="stylesheet" href="assets/site.css?v=13">
   <link rel="stylesheet" href="assets/benchmark.css?v=10">
   <script defer src="assets/case-cards.js?v=9"></script>
   <script defer src="assets/media-url.js?v=1"></script>
-  <script defer src="assets/site.js?v=13"></script>
+  <script defer src="assets/site.js?v=14"></script>
   <script defer src="assets/findings.js?v=10"></script>
   <link rel="stylesheet" href="assets/wall.css?v=9">
   <script defer src="assets/wall.js?v=9"></script>
@@ -36,7 +36,7 @@
   <script defer src="assets/method.js?v=10"></script>
   <link rel="stylesheet" href="assets/applications.css?v=9">
   <script defer src="assets/applications.js?v=9"></script>
-  <noscript><link rel="stylesheet" href="assets/applications-static.css?v=9"></noscript>
+  <noscript><link rel="stylesheet" href="assets/applications-static.css?v=10"></noscript>
 </head>
 <body id="top">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -79,35 +79,59 @@
         <div class="reel-stage">
           <div class="reel-slide" data-title="Keep your hands resting on your hips the entire time">
             <div class="reel-labels"><span>Copy motion</span><span>Edited motion</span></div>
-            <video data-src="assets/reel/balance.mp4" poster="assets/reel/balance.webp" width="1248" height="360" muted playsinline loop preload="none" aria-label="Both panels show the same character on a bridge swinging his leg. In the copy his arm extends for balance. In the edit his hands stay on his hips."></video>
+            <div class="clip-preview">
+              <video data-src="assets/reel/balance.mp4" width="1248" height="360" muted playsinline loop preload="none" aria-hidden="true" aria-label="Both panels show the same character on a bridge swinging his leg. In the copy his arm extends for balance. In the edit his hands stay on his hips."></video>
+              <img src="assets/reel/balance.webp" width="1248" height="360" fetchpriority="high" decoding="async" alt="Both panels show the same character on a bridge swinging his leg. In the copy his arm extends for balance. In the edit his hands stay on his hips.">
+            </div>
           </div>
           <div class="reel-slide" hidden data-title="Copy the leg sweep">
             <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
-            <video data-src="assets/reel/floorwork.mp4" data-poster="assets/reel/floorwork.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="Both dancers plant a hand and sweep their legs, outdoors in the reference and in a gym in the output."></video>
+            <div class="clip-preview">
+              <video data-src="assets/reel/floorwork.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="Both dancers plant a hand and sweep their legs, outdoors in the reference and in a gym in the output."></video>
+              <img src="assets/reel/floorwork.webp" width="1040" height="300" loading="lazy" decoding="async" alt="Both dancers plant a hand and sweep their legs, outdoors in the reference and in a gym in the output.">
+            </div>
           </div>
           <div class="reel-slide" hidden data-title="Copy the goat’s jump">
             <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
-            <video data-src="assets/reel/origami.mp4" data-poster="assets/reel/origami.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="A filmed goat and a folded-paper goat jump from a rock."></video>
+            <div class="clip-preview">
+              <video data-src="assets/reel/origami.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="A filmed goat and a folded-paper goat jump from a rock."></video>
+              <img src="assets/reel/origami.webp" width="1040" height="300" loading="lazy" decoding="async" alt="A filmed goat and a folded-paper goat jump from a rock.">
+            </div>
           </div>
           <div class="reel-slide" hidden data-title="Move the person on the left">
             <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
-            <video data-src="assets/reel/left-performer.mp4" data-poster="assets/reel/left-performer.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="A solo dancer lunges. The person on the left follows while their partner stands still."></video>
+            <div class="clip-preview">
+              <video data-src="assets/reel/left-performer.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="A solo dancer lunges. The person on the left follows while their partner stands still."></video>
+              <img src="assets/reel/left-performer.webp" width="1040" height="300" loading="lazy" decoding="async" alt="A solo dancer lunges. The person on the left follows while their partner stands still.">
+            </div>
           </div>
           <div class="reel-slide" hidden data-title="Keep hands at chin level all the time.">
             <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
-            <video data-src="assets/reel/karate.mp4" data-poster="assets/reel/karate.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="A street dancer lowers a hand during a dip. A martial artist follows the footwork with both hands raised beside the face."></video>
+            <div class="clip-preview">
+              <video data-src="assets/reel/karate.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="A street dancer lowers a hand during a dip. A martial artist follows the footwork with both hands raised beside the face."></video>
+              <img src="assets/reel/karate.webp" width="1040" height="300" loading="lazy" decoding="async" alt="A street dancer lowers a hand during a dip. A martial artist follows the footwork with both hands raised beside the face.">
+            </div>
           </div>
           <div class="reel-slide" hidden data-title="Copy the dog’s leap">
             <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
-            <video data-src="assets/reel/toy.mp4" data-poster="assets/reel/toy.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="A dog leaps for a disc and a tin triceratops makes the jump."></video>
+            <div class="clip-preview">
+              <video data-src="assets/reel/toy.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="A dog leaps for a disc and a tin triceratops makes the jump."></video>
+              <img src="assets/reel/toy.webp" width="1040" height="300" loading="lazy" decoding="async" alt="A dog leaps for a disc and a tin triceratops makes the jump.">
+            </div>
           </div>
           <div class="reel-slide" hidden data-title="Squat lower">
             <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
-            <video data-src="assets/reel/squat.mp4" data-poster="assets/reel/squat.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="The character on a road squats lower than the reference performer."></video>
+            <div class="clip-preview">
+              <video data-src="assets/reel/squat.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="The character on a road squats lower than the reference performer."></video>
+              <img src="assets/reel/squat.webp" width="1040" height="300" loading="lazy" decoding="async" alt="The character on a road squats lower than the reference performer.">
+            </div>
           </div>
           <div class="reel-slide" hidden data-title="Copy the dance">
             <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
-            <video data-src="assets/reel/raccoon.mp4" data-poster="assets/reel/raccoon.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="An illustrated raccoon lifts its arm and turns with the filmed dancer."></video>
+            <div class="clip-preview">
+              <video data-src="assets/reel/raccoon.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="An illustrated raccoon lifts its arm and turns with the filmed dancer."></video>
+              <img src="assets/reel/raccoon.webp" width="1040" height="300" loading="lazy" decoding="async" alt="An illustrated raccoon lifts its arm and turns with the filmed dancer.">
+            </div>
           </div>
         </div>
         <div class="reel-bar">
@@ -195,11 +219,23 @@
                 <figure class="scene-photo"><figcaption>Character photo</figcaption>
                   <img src="assets/examples/bridge-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="Man in yellow standing on a bridge railing"></figure>
                 <figure class="scene-ref"><figcaption>Reference video</figcaption>
-                  <video data-src="supplement/media/video-056.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-056.webp" aria-label="The reference performer extends an arm for balance while swinging a leg out."></video><noscript><img class="static-poster" src="assets/posters/video-056.webp" loading="lazy" alt="The reference performer extends an arm for balance while swinging a leg out."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-056.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The reference performer extends an arm for balance while swinging a leg out."></video>
+                    <img src="assets/posters/video-056.webp" width="832" height="480" loading="lazy" decoding="async" alt="The reference performer extends an arm for balance while swinging a leg out.">
+                  </div>
+                </figure>
                 <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
-                  <video data-src="supplement/media/video-055.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-055.webp" aria-label="Copy. The man in yellow swings a leg out and extends his arm for balance."></video><noscript><img class="static-poster" src="assets/posters/video-055.webp" loading="lazy" alt="Copy. The man in yellow swings a leg out and extends his arm for balance."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-055.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Copy. The man in yellow swings a leg out and extends his arm for balance."></video>
+                    <img src="assets/posters/video-055.webp" width="832" height="480" loading="lazy" decoding="async" alt="Copy. The man in yellow swings a leg out and extends his arm for balance.">
+                  </div>
+                </figure>
                 <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
-                  <video data-src="supplement/media/video-058.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-058.webp" aria-label="Edit. The man in yellow swings his leg out with his hands resting on his hips."></video><noscript><img class="static-poster" src="assets/posters/video-058.webp" loading="lazy" alt="Edit. The man in yellow swings his leg out with his hands resting on his hips."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-058.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Edit. The man in yellow swings his leg out with his hands resting on his hips."></video>
+                    <img src="assets/posters/video-058.webp" width="832" height="480" loading="lazy" decoding="async" alt="Edit. The man in yellow swings his leg out with his hands resting on his hips.">
+                  </div>
+                </figure>
             </div>
           <noscript><p class="static-links">Open clips · <a href="supplement/media/video-056.mp4">Reference video</a> · <a href="supplement/media/video-055.mp4">Copy the reference</a> · <a href="supplement/media/video-058.mp4">Follow the instruction</a></p></noscript>
           </div>
@@ -211,11 +247,23 @@
                 <figure class="scene-photo"><figcaption>Character photo</figcaption>
                   <img src="assets/examples/pace-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A person in black on an open road leading toward the mountains"></figure>
                 <figure class="scene-ref"><figcaption>Reference video</figcaption>
-                  <video data-src="supplement/media/video-078.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-078.webp" aria-label="A person walks away from the camera toward the shoreline."></video><noscript><img class="static-poster" src="assets/posters/video-078.webp" loading="lazy" alt="A person walks away from the camera toward the shoreline."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-078.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A person walks away from the camera toward the shoreline."></video>
+                    <img src="assets/posters/video-078.webp" width="832" height="480" loading="lazy" decoding="async" alt="A person walks away from the camera toward the shoreline.">
+                  </div>
+                </figure>
                 <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
-                  <video data-src="supplement/media/video-077.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-077.webp" aria-label="A person walks down the road at the pace of the beach reference."></video><noscript><img class="static-poster" src="assets/posters/video-077.webp" loading="lazy" alt="A person walks down the road at the pace of the beach reference."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-077.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A person walks down the road at the pace of the beach reference."></video>
+                    <img src="assets/posters/video-077.webp" width="832" height="480" loading="lazy" decoding="async" alt="A person walks down the road at the pace of the beach reference.">
+                  </div>
+                </figure>
                 <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
-                  <video data-src="supplement/media/video-079.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-079.webp" aria-label="The person steps faster and is farther down the road by the end of the clip."></video><noscript><img class="static-poster" src="assets/posters/video-079.webp" loading="lazy" alt="The person steps faster and is farther down the road by the end of the clip."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-079.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The person steps faster and is farther down the road by the end of the clip."></video>
+                    <img src="assets/posters/video-079.webp" width="832" height="480" loading="lazy" decoding="async" alt="The person steps faster and is farther down the road by the end of the clip.">
+                  </div>
+                </figure>
             </div>
           <noscript><p class="static-links">Open clips · <a href="supplement/media/video-078.mp4">Reference video</a> · <a href="supplement/media/video-077.mp4">Copy the reference</a> · <a href="supplement/media/video-079.mp4">Follow the instruction</a></p></noscript>
           </div>
@@ -227,11 +275,23 @@
                 <figure class="scene-photo"><figcaption>Character photo</figcaption>
                   <img src="assets/examples/jacks-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman standing beside the curtains in a bright room"></figure>
                 <figure class="scene-ref"><figcaption>Reference video</figcaption>
-                  <video data-src="assets/examples/jacks-reference.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/jacks-reference.webp" aria-label="A woman outdoors performs jumping jacks, raising both arms overhead."></video><noscript><img class="static-poster" src="assets/posters/jacks-reference.webp" loading="lazy" alt="A woman outdoors performs jumping jacks, raising both arms overhead."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="assets/examples/jacks-reference.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A woman outdoors performs jumping jacks, raising both arms overhead."></video>
+                    <img src="assets/posters/jacks-reference.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman outdoors performs jumping jacks, raising both arms overhead.">
+                  </div>
+                </figure>
                 <figure class="scene-copy"><figcaption>Hands at chin level</figcaption>
-                  <video data-src="assets/examples/jacks-chin.mp4" data-role="edit-chin" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/jacks-chin.webp" aria-label="Requested edit: hands at chin level. The hands often reach as high as the temples while she jumps."></video><noscript><img class="static-poster" src="assets/posters/jacks-chin.webp" loading="lazy" alt="Requested edit: hands at chin level. The hands often reach as high as the temples while she jumps."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="assets/examples/jacks-chin.mp4" data-role="edit-chin" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Requested edit: hands at chin level. The hands often reach as high as the temples while she jumps."></video>
+                    <img src="assets/posters/jacks-chin.webp" width="832" height="474" loading="lazy" decoding="async" alt="Requested edit: hands at chin level. The hands often reach as high as the temples while she jumps.">
+                  </div>
+                </figure>
                 <figure class="scene-edit"><figcaption>Hands on hips</figcaption>
-                  <video data-src="assets/examples/jacks-hips.mp4" data-role="edit-hips" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/jacks-hips.webp" aria-label="Requested edit: hands resting on hips. Both legs keep jumping out and back in."></video><noscript><img class="static-poster" src="assets/posters/jacks-hips.webp" loading="lazy" alt="Requested edit: hands resting on hips. Both legs keep jumping out and back in."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="assets/examples/jacks-hips.mp4" data-role="edit-hips" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Requested edit: hands resting on hips. Both legs keep jumping out and back in."></video>
+                    <img src="assets/posters/jacks-hips.webp" width="832" height="474" loading="lazy" decoding="async" alt="Requested edit: hands resting on hips. Both legs keep jumping out and back in.">
+                  </div>
+                </figure>
             </div>
           <noscript><p class="static-links">Open clips · <a href="assets/examples/jacks-reference.mp4">Reference video</a> · <a href="assets/examples/jacks-chin.mp4">Hands at chin level</a> · <a href="assets/examples/jacks-hips.mp4">Hands on hips</a></p></noscript>
           </div>
@@ -241,9 +301,17 @@
                 <figure class="scene-photo"><figcaption>Character photo</figcaption>
                   <img src="assets/examples/karate-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A barefoot martial artist in a black uniform stands in a sunlit studio with one fist extended."></figure>
                 <figure class="scene-ref"><figcaption>Dance reference</figcaption>
-                  <video data-src="supplement/media/video-266.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-266.webp" aria-label="A dancer hops, steps wide and dips in front of a brick wall, lowering a hand on the dip."></video><noscript><img class="static-poster" src="assets/posters/video-266.webp" loading="lazy" alt="The dancer bends both knees and lowers a hand toward the hip."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-266.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A dancer hops, steps wide and dips in front of a brick wall, lowering a hand on the dip."></video>
+                    <img src="assets/posters/video-266.webp" width="832" height="480" loading="lazy" decoding="async" alt="A dancer hops, steps wide and dips in front of a brick wall, lowering a hand on the dip.">
+                  </div>
+                </figure>
                 <figure class="scene-edit"><figcaption>Edited motion</figcaption>
-                  <video data-src="supplement/media/video-288.mp4" data-role="edit" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-288.webp" aria-label="The martial artist follows the dancer’s steps with both hands raised beside the face."></video><noscript><img class="static-poster" src="assets/posters/video-288.webp" loading="lazy" alt="The martial artist bends both knees with both hands raised beside the face."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-288.mp4" data-role="edit" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The martial artist follows the dancer’s steps with both hands raised beside the face."></video>
+                    <img src="assets/posters/video-288.webp" width="832" height="474" loading="lazy" decoding="async" alt="The martial artist follows the dancer’s steps with both hands raised beside the face.">
+                  </div>
+                </figure>
             </div>
           <noscript><p class="static-links">Open clips · <a href="supplement/media/video-266.mp4">Dance reference</a> · <a href="supplement/media/video-288.mp4">Edited motion</a></p></noscript>
           </div>
@@ -255,11 +323,23 @@
                 <figure class="scene-photo"><figcaption>Character photo</figcaption>
                   <img src="assets/examples/stride-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman wearing white trousers beside the water under a bridge"></figure>
                 <figure class="scene-ref"><figcaption>Reference video</figcaption>
-                  <video data-src="supplement/media/video-067.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-067.webp" aria-label="A hiker crosses a grassy hillside in profile."></video><noscript><img class="static-poster" src="assets/posters/video-067.webp" loading="lazy" alt="A hiker crosses a grassy hillside in profile."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-067.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A hiker crosses a grassy hillside in profile."></video>
+                    <img src="assets/posters/video-067.webp" width="832" height="480" loading="lazy" decoding="async" alt="A hiker crosses a grassy hillside in profile.">
+                  </div>
+                </figure>
                 <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
-                  <video data-src="supplement/media/video-066.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-066.webp" aria-label="A woman walks beside the water, matching the reference gait."></video><noscript><img class="static-poster" src="assets/posters/video-066.webp" loading="lazy" alt="A woman walks beside the water, matching the reference gait."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-066.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A woman walks beside the water, matching the reference gait."></video>
+                    <img src="assets/posters/video-066.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman walks beside the water, matching the reference gait.">
+                  </div>
+                </figure>
                 <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
-                  <video data-src="supplement/media/video-068.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-068.webp" aria-label="The woman takes longer steps, reaching farther forward with her front foot."></video><noscript><img class="static-poster" src="assets/posters/video-068.webp" loading="lazy" alt="The woman takes longer steps, reaching farther forward with her front foot."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-068.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The woman takes longer steps, reaching farther forward with her front foot."></video>
+                    <img src="assets/posters/video-068.webp" width="832" height="480" loading="lazy" decoding="async" alt="The woman takes longer steps, reaching farther forward with her front foot.">
+                  </div>
+                </figure>
             </div>
           <noscript><p class="static-links">Open clips · <a href="supplement/media/video-067.mp4">Reference video</a> · <a href="supplement/media/video-066.mp4">Copy the reference</a> · <a href="supplement/media/video-068.mp4">Follow the instruction</a></p></noscript>
           </div>
@@ -271,11 +351,23 @@
                 <figure class="scene-photo"><figcaption>Character photo</figcaption>
                   <img src="assets/examples/squat-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="Person standing on a forest road"></figure>
                 <figure class="scene-ref"><figcaption>Reference video</figcaption>
-                  <video data-src="supplement/media/video-075.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-075.webp" aria-label="A performer squats and starts to rise in a snowy park."></video><noscript><img class="static-poster" src="assets/posters/video-075.webp" loading="lazy" alt="A performer squats and starts to rise in a snowy park."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-075.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A performer squats and starts to rise in a snowy park."></video>
+                    <img src="assets/posters/video-075.webp" width="832" height="480" loading="lazy" decoding="async" alt="A performer squats and starts to rise in a snowy park.">
+                  </div>
+                </figure>
                 <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
-                  <video data-src="supplement/media/video-074.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-074.webp" aria-label="Copy. The character on the road squats and rises with the reference performer."></video><noscript><img class="static-poster" src="assets/posters/video-074.webp" loading="lazy" alt="Copy. The character on the road squats and rises with the reference performer."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-074.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Copy. The character on the road squats and rises with the reference performer."></video>
+                    <img src="assets/posters/video-074.webp" width="832" height="480" loading="lazy" decoding="async" alt="Copy. The character on the road squats and rises with the reference performer.">
+                  </div>
+                </figure>
                 <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
-                  <video data-src="supplement/media/video-076.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-076.webp" aria-label="Edit. The character lowers the hips farther and stays low as the reference rises."></video><noscript><img class="static-poster" src="assets/posters/video-076.webp" loading="lazy" alt="Edit. The character lowers the hips farther and stays low as the reference rises."></noscript></figure>
+                  <div class="clip-preview">
+                    <video data-src="supplement/media/video-076.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Edit. The character lowers the hips farther and stays low as the reference rises."></video>
+                    <img src="assets/posters/video-076.webp" width="832" height="480" loading="lazy" decoding="async" alt="Edit. The character lowers the hips farther and stays low as the reference rises.">
+                  </div>
+                </figure>
             </div>
           <noscript><p class="static-links">Open clips · <a href="supplement/media/video-075.mp4">Reference video</a> · <a href="supplement/media/video-074.mp4">Copy the reference</a> · <a href="supplement/media/video-076.mp4">Follow the instruction</a></p></noscript>
           </div>
@@ -498,11 +590,19 @@
             <div class="application-caption"><h3>Choose who moves</h3><p>The photo shows two people in a forest. Change just “left” to “right” in the instruction and the other person takes the step.</p></div>
             <figure class="application-visual application-triple">
               <figcaption class="application-columns"><span>Reference motion</span><span>Left person moves</span><span>Right person moves</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/ensemble.mp4" data-poster="assets/applications/ensemble-pair.webp" width="1248" height="240" aria-label="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step."></video><noscript><img class="static-poster" src="assets/applications/ensemble-pair.webp" loading="lazy" alt="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step."></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/ensemble.mp4" width="1248" height="240" aria-hidden="true" aria-label="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step."></video>
+                  <img src="assets/applications/ensemble-pair.webp" width="1248" height="240" loading="lazy" decoding="async" alt="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step.">
+                </div>
+              </div>
             </figure>
             <figure class="application-visual application-mobile">
               <figcaption class="application-grid-labels"><span>Character photo</span><span>Reference motion</span><span>Left person moves</span><span>Right person moves</span></figcaption>
-              <video muted playsinline preload="none" data-src="assets/applications/ensemble-mobile.mp4" data-poster="assets/applications/ensemble-mobile.webp" width="832" height="480" aria-label="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step."></video><noscript><img class="static-poster" src="assets/applications/ensemble-mobile.webp" loading="lazy" alt="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step."></noscript>
+              <div class="clip-preview">
+                <video muted playsinline preload="none" data-src="assets/applications/ensemble-mobile.mp4" width="832" height="480" aria-hidden="true" aria-label="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step."></video>
+                <img src="assets/applications/ensemble-mobile.webp" width="832" height="480" loading="lazy" decoding="async" alt="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step.">
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/ensemble.mp4">Play this comparison</a></noscript>
           </div>
@@ -511,7 +611,12 @@
             <div class="application-caption"><h3>A handplant in porcelain</h3><p>The dancer plants a palm and swings both legs overhead. The porcelain figure follows the turn and lands on its feet.</p></div>
             <figure class="application-visual">
               <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/ceramic.mp4" data-poster="assets/applications/ceramic-pair.webp" width="832" height="240" aria-label="A costumed dancer kicks over one hand while a porcelain figure performs the turn."></video><noscript><img class="static-poster" src="assets/applications/ceramic-pair.webp" loading="lazy" alt="A costumed dancer kicks over one hand while a porcelain figure performs the turn."></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/ceramic.mp4" width="832" height="240" aria-hidden="true" aria-label="A costumed dancer kicks over one hand while a porcelain figure performs the turn."></video>
+                  <img src="assets/applications/ceramic-pair.webp" width="832" height="240" loading="lazy" decoding="async" alt="A costumed dancer kicks over one hand while a porcelain figure performs the turn.">
+                </div>
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/ceramic.mp4">Play this comparison</a></noscript>
           </div>
@@ -520,11 +625,19 @@
             <div class="application-caption"><h3>A sweep kicks up dust</h3><p>Both outputs follow the same floorwork. In the second, the instruction asks for bursts of dust where the dancer touches the ground.</p></div>
             <figure class="application-visual application-triple">
               <figcaption class="application-columns"><span>Reference motion</span><span>No dust</span><span>More dust</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/dust.mp4" data-poster="assets/applications/dust-pair.webp" width="1248" height="240" aria-label="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep."></video><noscript><img class="static-poster" src="assets/applications/dust-pair.webp" loading="lazy" alt="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep."></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/dust.mp4" width="1248" height="240" aria-hidden="true" aria-label="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep."></video>
+                  <img src="assets/applications/dust-pair.webp" width="1248" height="240" loading="lazy" decoding="async" alt="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep.">
+                </div>
+              </div>
             </figure>
             <figure class="application-visual application-mobile">
               <figcaption class="application-grid-labels"><span>Character photo</span><span>Reference motion</span><span>No dust</span><span>More dust</span></figcaption>
-              <video muted playsinline preload="none" data-src="assets/applications/dust-mobile.mp4" data-poster="assets/applications/dust-mobile.webp" width="832" height="480" aria-label="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep."></video><noscript><img class="static-poster" src="assets/applications/dust-mobile.webp" loading="lazy" alt="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep."></noscript>
+              <div class="clip-preview">
+                <video muted playsinline preload="none" data-src="assets/applications/dust-mobile.mp4" width="832" height="480" aria-hidden="true" aria-label="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep."></video>
+                <img src="assets/applications/dust-mobile.webp" width="832" height="480" loading="lazy" decoding="async" alt="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep.">
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/dust.mp4">Play this comparison</a></noscript>
           </div>
@@ -533,7 +646,12 @@
             <div class="application-caption"><h3>A toy takes a dog’s leap</h3><p>The dog jumps for a flying disc. Watch the tin toy lift its front legs and turn in midair.</p></div>
             <figure>
               <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/triceratops.mp4" data-poster="assets/applications/triceratops-pair.webp" width="1144" height="330" aria-label="Dog leaping for a flying disc, alongside tin triceratops jumping on a tabletop"></video><noscript><img class="static-poster" src="assets/applications/triceratops-pair.webp" loading="lazy" alt="Dog leaping for a flying disc, alongside tin triceratops jumping on a tabletop"></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/triceratops.mp4" width="1144" height="330" aria-hidden="true" aria-label="Dog leaping for a flying disc, alongside tin triceratops jumping on a tabletop"></video>
+                  <img src="assets/applications/triceratops-pair.webp" width="1144" height="330" loading="lazy" decoding="async" alt="Dog leaping for a flying disc, alongside tin triceratops jumping on a tabletop">
+                </div>
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/triceratops.mp4">Play this comparison</a></noscript>
           </div>
@@ -542,7 +660,12 @@
             <div class="application-caption"><h3>A robot releases a pencil</h3><p>The filmed hand supplies the reference. Generation starts from a hand-built video guide of the robot dropping the pencil into the cup.</p></div>
             <figure>
               <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/robot.mp4" data-poster="assets/applications/robot-pair.webp" width="1144" height="330" aria-label="Human hand moving a pencil over a cup, alongside robot hand releasing a pencil into the cup"></video><noscript><img class="static-poster" src="assets/applications/robot-pair.webp" loading="lazy" alt="Human hand moving a pencil over a cup, alongside robot hand releasing a pencil into the cup"></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/robot.mp4" width="1144" height="330" aria-hidden="true" aria-label="Human hand moving a pencil over a cup, alongside robot hand releasing a pencil into the cup"></video>
+                  <img src="assets/applications/robot-pair.webp" width="1144" height="330" loading="lazy" decoding="async" alt="Human hand moving a pencil over a cup, alongside robot hand releasing a pencil into the cup">
+                </div>
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/robot.mp4">Play this comparison</a></noscript>
           </div>
@@ -551,7 +674,12 @@
             <div class="application-caption"><h3>A dance on a mountain ridge</h3><p>A dancer moves through the reference shot. The hiker steps and gestures in a new landscape as the framing shifts.</p></div>
             <figure class="application-visual">
               <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/camera.mp4" data-poster="assets/applications/camera-pair.webp" width="832" height="240" aria-label="A dancer lit in magenta supplies the moving-camera reference for an outdoor hiker."></video><noscript><img class="static-poster" src="assets/applications/camera-pair.webp" loading="lazy" alt="A dancer lit in magenta supplies the moving-camera reference for an outdoor hiker."></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/camera.mp4" width="832" height="240" aria-hidden="true" aria-label="A dancer lit in magenta supplies the moving-camera reference for an outdoor hiker."></video>
+                  <img src="assets/applications/camera-pair.webp" width="832" height="240" loading="lazy" decoding="async" alt="A dancer lit in magenta supplies the moving-camera reference for an outdoor hiker.">
+                </div>
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/camera.mp4">Play this comparison</a></noscript>
           </div>
@@ -560,11 +688,19 @@
             <div class="application-caption"><h3>From ripples to splashes</h3><p>The first output leaves ripples around the character’s feet. Asking for spray at each step sends water higher into the air.</p></div>
             <figure class="application-visual application-triple">
               <figcaption class="application-columns"><span>Reference motion</span><span>Ripples</span><span>More splash</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/water.mp4" data-poster="assets/applications/water-pair.webp" width="1248" height="240" aria-label="Reference footwork alongside animations with ripples or larger splashes."></video><noscript><img class="static-poster" src="assets/applications/water-pair.webp" loading="lazy" alt="Reference footwork alongside animations with ripples or larger splashes."></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/water.mp4" width="1248" height="240" aria-hidden="true" aria-label="Reference footwork alongside animations with ripples or larger splashes."></video>
+                  <img src="assets/applications/water-pair.webp" width="1248" height="240" loading="lazy" decoding="async" alt="Reference footwork alongside animations with ripples or larger splashes.">
+                </div>
+              </div>
             </figure>
             <figure class="application-visual application-mobile">
               <figcaption class="application-grid-labels"><span>Character photo</span><span>Reference motion</span><span>Ripples</span><span>More splash</span></figcaption>
-              <video muted playsinline preload="none" data-src="assets/applications/water-mobile.mp4" data-poster="assets/applications/water-mobile.webp" width="832" height="480" aria-label="Reference footwork alongside animations with ripples or larger splashes."></video><noscript><img class="static-poster" src="assets/applications/water-mobile.webp" loading="lazy" alt="Reference footwork alongside animations with ripples or larger splashes."></noscript>
+              <div class="clip-preview">
+                <video muted playsinline preload="none" data-src="assets/applications/water-mobile.mp4" width="832" height="480" aria-hidden="true" aria-label="Reference footwork alongside animations with ripples or larger splashes."></video>
+                <img src="assets/applications/water-mobile.webp" width="832" height="480" loading="lazy" decoding="async" alt="Reference footwork alongside animations with ripples or larger splashes.">
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/water.mp4">Play this comparison</a></noscript>
           </div>
@@ -573,7 +709,12 @@
             <div class="application-caption"><h3>Three dancers lead one</h3><p>The reference shows a trio performing together. A single character picks up their steps beside a car in the desert.</p></div>
             <figure class="application-visual">
               <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/group.mp4" data-poster="assets/applications/group-pair.webp" width="832" height="240" aria-label="A trio dancing in a studio, alongside one character dancing in the desert."></video><noscript><img class="static-poster" src="assets/applications/group-pair.webp" loading="lazy" alt="A trio dancing in a studio, alongside one character dancing in the desert."></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/group.mp4" width="832" height="240" aria-hidden="true" aria-label="A trio dancing in a studio, alongside one character dancing in the desert."></video>
+                  <img src="assets/applications/group-pair.webp" width="832" height="240" loading="lazy" decoding="async" alt="A trio dancing in a studio, alongside one character dancing in the desert.">
+                </div>
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/group.mp4">Play this comparison</a></noscript>
           </div>
@@ -582,7 +723,12 @@
             <div class="application-caption"><h3>A dancer leads a cartoon raccoon</h3><p>As the dancer raises one arm and pivots, the raccoon reaches overhead and turns on its sneakers.</p></div>
             <figure>
               <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/raccoon.mp4" data-poster="assets/applications/raccoon-pair.webp" width="1144" height="330" aria-label="Dancer reaching up and turning in a red corridor, alongside cartoon raccoon reaching and turning"></video><noscript><img class="static-poster" src="assets/applications/raccoon-pair.webp" loading="lazy" alt="Dancer reaching up and turning in a red corridor, alongside cartoon raccoon reaching and turning"></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/raccoon.mp4" width="1144" height="330" aria-hidden="true" aria-label="Dancer reaching up and turning in a red corridor, alongside cartoon raccoon reaching and turning"></video>
+                  <img src="assets/applications/raccoon-pair.webp" width="1144" height="330" loading="lazy" decoding="async" alt="Dancer reaching up and turning in a red corridor, alongside cartoon raccoon reaching and turning">
+                </div>
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/raccoon.mp4">Play this comparison</a></noscript>
           </div>
@@ -591,7 +737,12 @@
             <div class="application-caption"><h3>A dragon borrows a dog’s gait</h3><p>A retriever runs along the beach. The toy dragon lifts its forelegs and bounds across the sand in the same rhythm.</p></div>
             <figure class="application-visual">
               <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/dragon.mp4" data-poster="assets/applications/dragon-pair.webp" width="832" height="240" aria-label="A running retriever and a small green toy dragon bounding on the beach."></video><noscript><img class="static-poster" src="assets/applications/dragon-pair.webp" loading="lazy" alt="A running retriever and a small green toy dragon bounding on the beach."></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/dragon.mp4" width="832" height="240" aria-hidden="true" aria-label="A running retriever and a small green toy dragon bounding on the beach."></video>
+                  <img src="assets/applications/dragon-pair.webp" width="832" height="240" loading="lazy" decoding="async" alt="A running retriever and a small green toy dragon bounding on the beach.">
+                </div>
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/dragon.mp4">Play this comparison</a></noscript>
           </div>
@@ -600,7 +751,12 @@
             <div class="application-caption"><h3>A goat’s leap, folded in paper</h3><p>Both goats crouch on the rock, push off with their back legs and reach down with their front legs.</p></div>
             <figure>
               <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/goat.mp4" data-poster="assets/applications/goat-pair.webp" width="1144" height="330" aria-label="Filmed goat jumping down from a rock, alongside origami goat making the same jump"></video><noscript><img class="static-poster" src="assets/applications/goat-pair.webp" loading="lazy" alt="Filmed goat jumping down from a rock, alongside origami goat making the same jump"></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/goat.mp4" width="1144" height="330" aria-hidden="true" aria-label="Filmed goat jumping down from a rock, alongside origami goat making the same jump"></video>
+                  <img src="assets/applications/goat-pair.webp" width="1144" height="330" loading="lazy" decoding="async" alt="Filmed goat jumping down from a rock, alongside origami goat making the same jump">
+                </div>
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/goat.mp4">Play this comparison</a></noscript>
           </div>
@@ -609,7 +765,12 @@
             <div class="application-caption"><h3>A jump, a lunge and a reach</h3><p>The performer lifts a knee, hops, then lowers a hand toward the ground. A wooden mannequin follows each change in height.</p></div>
             <figure class="application-visual">
               <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/puppet.mp4" data-poster="assets/applications/puppet-pair.webp" width="832" height="240" aria-label="A jumping performer and a wooden mannequin move into a low reach."></video><noscript><img class="static-poster" src="assets/applications/puppet-pair.webp" loading="lazy" alt="A jumping performer and a wooden mannequin move into a low reach."></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/puppet.mp4" width="832" height="240" aria-hidden="true" aria-label="A jumping performer and a wooden mannequin move into a low reach."></video>
+                  <img src="assets/applications/puppet-pair.webp" width="832" height="240" loading="lazy" decoding="async" alt="A jumping performer and a wooden mannequin move into a low reach.">
+                </div>
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/puppet.mp4">Play this comparison</a></noscript>
           </div>
@@ -618,7 +779,12 @@
             <div class="application-caption"><h3>From a sidewalk to the snow</h3><p>The dancer steps to the side and folds both arms. The penguin follows with its feet and flippers.</p></div>
             <figure>
               <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
-              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/penguin.mp4" data-poster="assets/applications/penguin-pair.webp" width="1144" height="330" aria-label="Dancer stepping sideways on a sidewalk, alongside penguin moving its feet and flippers in the snow"></video><noscript><img class="static-poster" src="assets/applications/penguin-pair.webp" loading="lazy" alt="Dancer stepping sideways on a sidewalk, alongside penguin moving its feet and flippers in the snow"></noscript></div>
+              <div class="application-screen">
+                <div class="clip-preview">
+                  <video muted playsinline preload="none" data-src="assets/applications/penguin.mp4" width="1144" height="330" aria-hidden="true" aria-label="Dancer stepping sideways on a sidewalk, alongside penguin moving its feet and flippers in the snow"></video>
+                  <img src="assets/applications/penguin-pair.webp" width="1144" height="330" loading="lazy" decoding="async" alt="Dancer stepping sideways on a sidewalk, alongside penguin moving its feet and flippers in the snow">
+                </div>
+              </div>
             </figure>
           <noscript><a class="text-link" href="assets/applications/penguin.mp4">Play this comparison</a></noscript>
           </div>
