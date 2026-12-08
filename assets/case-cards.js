@@ -1,21 +1,17 @@
 "use strict";
 
 window.CaseCards = class CaseCards {
-  constructor(section, onSelect) {
+  constructor(section, onSelect, tabbed = true) {
     const list = section.querySelector('[role="tablist"]');
     this.list = list;
     this.cards = [...list.querySelectorAll('[role="tab"]')];
     this.panels = this.cards.map(card => document.getElementById(card.getAttribute("aria-controls")));
+    this.panelLabels = this.panels.map(panel => panel.getAttribute("aria-labelledby"));
     this.onSelect = onSelect;
     this.index = 0;
     this.section = section;
 
     this.cards.forEach((card, index) => {
-      const panel = this.panels[index];
-      panel.setAttribute("role", "tabpanel");
-      panel.setAttribute("aria-labelledby", card.id);
-      panel.tabIndex = 0;
-      this.setActive(index, index === this.index);
       card.addEventListener("click", () => this.activate(index));
       card.addEventListener("keydown", event => {
         const count = this.cards.length;
@@ -36,14 +32,27 @@ window.CaseCards = class CaseCards {
         this.activate(next);
       });
     });
-    list.hidden = false;
+    this.setTabbed(tabbed);
+  }
+
+  setTabbed(tabbed) {
+    this.tabbed = tabbed;
+    this.list.hidden = !tabbed;
+    this.panels.forEach((panel, index) => {
+      panel.setAttribute("role", tabbed ? "tabpanel" : "group");
+      const label = tabbed ? this.cards[index].id : this.panelLabels[index];
+      if (label) panel.setAttribute("aria-labelledby", label);
+      else panel.removeAttribute("aria-labelledby");
+      panel.tabIndex = tabbed ? 0 : -1;
+      this.setActive(index, index === this.index);
+    });
   }
 
   setActive(index, active) {
     const card = this.cards[index];
     card.setAttribute("aria-selected", String(active));
     card.tabIndex = active ? 0 : -1;
-    this.panels[index].hidden = !active;
+    this.panels[index].hidden = this.tabbed && !active;
   }
 
   select(index) {
@@ -54,7 +63,7 @@ window.CaseCards = class CaseCards {
       this.setActive(index, true);
     }
     // Reveal the active thumbnail inside its strip without moving the page.
-    if (this.list.scrollWidth > this.list.clientWidth) {
+    if (this.tabbed && this.list.scrollWidth > this.list.clientWidth) {
       const card = this.cards[index].getBoundingClientRect();
       const strip = this.list.getBoundingClientRect();
       const offset = card.left < strip.left ? card.left - strip.left : Math.max(0, card.right - strip.right);
@@ -75,7 +84,8 @@ window.CaseCards = class CaseCards {
       const index = this.panels.findIndex(panel => target && panel.contains(target));
       if (index < 0) return false;
       this.select(index);
-      this.section.scrollIntoView({block: "start", behavior: "instant"});
+      const destination = this.tabbed ? this.section : target;
+      destination.scrollIntoView({block: "start", behavior: "instant"});
       return true;
     };
     if (!selectTarget()) this.select(0);

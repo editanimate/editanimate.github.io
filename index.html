@@ -26,9 +26,9 @@
   <link rel="preload" href="assets/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css?v=13">
   <link rel="stylesheet" href="assets/benchmark.css?v=10">
-  <script defer src="assets/case-cards.js?v=9"></script>
+  <script defer src="assets/case-cards.js?v=10"></script>
   <script defer src="assets/media-url.js?v=1"></script>
-  <script defer src="assets/site.js?v=14"></script>
+  <script defer src="assets/site.js?v=15"></script>
   <script defer src="assets/findings.js?v=10"></script>
   <link rel="stylesheet" href="assets/wall.css?v=9">
   <script defer src="assets/wall.js?v=9"></script>
@@ -373,13 +373,15 @@
           </div>
         </div>
       </div>
-      <div class="figure-tools">
-          <div class="playback-controls" data-controls="examples" hidden>
+      <template id="example-tools">
+        <div class="figure-tools">
+          <div class="playback-controls" hidden>
             <button type="button" class="motion-toggle"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
             <span class="play-status" role="status"></span>
           </div>
-          <a class="text-link" href="supplement/#edits">All motion edits <span aria-hidden="true">↗</span></a>
         </div>
+      </template>
+      <a class="text-link" href="supplement/#edits">All motion edits <span aria-hidden="true">↗</span></a>
     </section>
 
     <section class="method-band" id="method" aria-labelledby="method-heading">

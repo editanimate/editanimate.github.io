@@ -139,7 +139,7 @@ new IntersectionObserver(([entry]) => {
 
 // A figure can be one composite film or several clips sharing a reference clock.
 class FigurePlayback {
-  constructor(controls, label) {
+  constructor(controls, label, {releaseOffscreen = false} = {}) {
     this.label = label;
     this.button = controls.querySelector("button");
     this.status = controls.querySelector('[role="status"]');
@@ -149,6 +149,11 @@ class FigurePlayback {
       for (const entry of entries) {
         if (entry.target !== this.target) continue;
         this.visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+        if (releaseOffscreen && !entry.isIntersecting && this.request) {
+          const reference = this.videos[0];
+          if (reference.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) this.entryTime = reference.currentTime;
+          this.releaseVideos();
+        }
         this.update();
       }
     }, {threshold: [0, 0.15]});
@@ -175,8 +180,7 @@ class FigurePlayback {
     this.button.setAttribute("aria-label", action + " " + this.label);
   }
 
-  select(target, videos, entryTime = 0) {
-    this.observer.disconnect();
+  releaseVideos() {
     this.request?.abort();
     for (const video of this.videos) {
       video.setAttribute("aria-hidden", "true");
@@ -187,14 +191,19 @@ class FigurePlayback {
       video.load();
       releaseUrl(url);
     }
+    this.request = null;
+    this.sourcesReady = false;
+    this.playing = false;
+  }
+
+  select(target, videos, entryTime = 0) {
+    this.observer.disconnect();
+    this.releaseVideos();
     this.target = target;
     this.videos = videos;
     this.entryTime = entryTime;
-    this.request = null;
-    this.sourcesReady = false;
     this.visible = false;
     this.failed = false;
-    this.playing = false;
     this.status.textContent = "";
     this.observer.observe(target);
     this.renderButton();
@@ -276,13 +285,62 @@ class FigurePlayback {
 }
 
 const examples = document.getElementById("examples");
-const examplePlayer = new FigurePlayback(examples.querySelector(".playback-controls"), "motion comparison");
-const exampleCards = new CaseCards(examples, index => {
-  const scene = exampleCards.panels[index].querySelector(".scene-comparison");
-  examplePlayer.select(scene, [...scene.querySelectorAll("video")], Number(scene.dataset.entryFrame) / 24);
+const stackedEdits = matchMedia("(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)");
+const allEdits = examples.querySelector('a[href="supplement/#edits"]');
+const toolTemplate = document.getElementById("example-tools");
+const motionEdits = Array.from(examples.querySelectorAll('[role="tab"]'), tab => {
+  const panel = document.getElementById(tab.getAttribute("aria-controls"));
+  const scene = panel.querySelector(".scene-comparison");
+  const tools = toolTemplate.content.firstElementChild.cloneNode(true);
+  panel.append(tools);
+  const label = tab.textContent.trim() + " comparison";
+  const player = new FigurePlayback(tools.querySelector(".playback-controls"), label, {releaseOffscreen: true});
+  return {scene, tools, player};
 });
-examples.classList.add("examples-ready");
+
+function prepareExample({scene, player}) {
+  player.select(scene, [...scene.querySelectorAll("video")], Number(scene.dataset.entryFrame) / 24);
+}
+
+let desktopExample;
+const exampleCards = new CaseCards(examples, index => {
+  if (stackedEdits.matches) {
+    for (const edit of motionEdits) {
+      if (!edit.player.target) prepareExample(edit);
+    }
+    motionEdits[motionEdits.length - 1].tools.append(allEdits);
+    desktopExample = null;
+    return;
+  }
+  const edit = motionEdits[index];
+  if (desktopExample) edit.player.intent = desktopExample.player.intent;
+  prepareExample(edit);
+  edit.tools.append(allEdits);
+  desktopExample = edit;
+}, !stackedEdits.matches);
 exampleCards.followLocation();
+// A width change reflows the figures before the media-query event arrives.
+let readingCase;
+let readingTop;
+function rememberReadingCase() {
+  if (exampleCards.tabbed !== !stackedEdits.matches) return;
+  readingCase = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest(".motion-case");
+  if (readingCase) readingTop = readingCase.getBoundingClientRect().top;
+}
+window.addEventListener("scroll", rememberReadingCase, {passive: true});
+rememberReadingCase();
+stackedEdits.addEventListener("change", () => {
+  const focused = document.activeElement?.closest(".motion-case");
+  const panel = readingCase || focused;
+  const index = panel ? exampleCards.panels.indexOf(panel) : exampleCards.index;
+  const tabHadFocus = exampleCards.list.contains(document.activeElement);
+  exampleCards.setTabbed(!stackedEdits.matches);
+  exampleCards.select(index);
+  if (readingCase) scrollBy({top: readingCase.getBoundingClientRect().top - readingTop, behavior: "instant"});
+  if (tabHadFocus && stackedEdits.matches) exampleCards.panels[index].focus({preventScroll: true});
+  if (focused?.hidden) exampleCards.cards[index].focus({preventScroll: true});
+  rememberReadingCase();
+});
 
 const navLinks = [...document.querySelectorAll(".site-header a[href^='#']")].filter(link => link.hash !== "#top");
 const navObserver = new IntersectionObserver(entries => {
