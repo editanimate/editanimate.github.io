@@ -1,0 +1,87 @@
+.applications-band { border-block: 1px solid var(--rule); background: var(--panel); }
+.applications-intro > p:last-child { margin-top: 13px; color: var(--muted); font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; }
+.application-picker { min-width: 0; margin-block: clamp(18px, 2.4vw, 32px) clamp(18px, 2.3vw, 31px); }
+.application-label, .application-columns { font: 650 11px/1.4 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
+.application-label { margin-bottom: 8px; }
+.application-cards { display: grid; }
+#applications .application-cards {
+  display: flex;
+  gap: clamp(9px, 1.1vw, 16px);
+  overflow-x: auto;
+  padding: 4px 4px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #bbb4cc transparent;
+}
+#applications .application-cards button { flex: 0 0 clamp(87px, 8.4vw, 122px); align-content: start; }
+.application-cards button {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.25;
+}
+.application-cards img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 26/15;
+  object-fit: cover;
+  border-radius: 5px;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  transition: outline-color .18s;
+}
+.application-cards button[aria-selected="true"] img { outline-color: var(--violet-ink); }
+.application-cards button[aria-selected="true"] span { color: var(--violet-ink); font-weight: 700; }
+@media (hover: hover) { .application-cards button:hover img { outline-color: #aa9edb; } }
+
+.application-stage { min-width: 0; display: grid; }
+.application-case {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(190px,.37fr) minmax(0,1fr);
+  gap: clamp(20px,3vw,44px);
+  align-items: start;
+}
+
+.application-caption h3 { font-size: clamp(21px, 2vw, 32px); font-weight: 550; letter-spacing: -.035em; line-height: 1.17; }
+.application-caption p { margin-top: 7px; color: var(--muted); font-size: clamp(14px, 1.16vw, 17px); line-height: 1.5; max-width: 64ch; }
+.application-case figure { min-width: 0; }
+.application-columns { --tracks: 2; display: grid; grid-template-columns: repeat(var(--tracks),minmax(0,1fr)); padding-bottom: 7px; }
+.application-columns span + span { padding-left: 5px; color: var(--violet-ink); }
+.application-triple .application-columns { --tracks: 3; }
+.application-screen { position: relative; background: var(--panel); overflow: hidden; border-radius: 6px; }
+.application-screen::after, .application-triple .application-screen::before {
+  content: ""; position: absolute; z-index: 1; inset: 0 auto 0 calc(50% - 1px);
+  width: 2px; background: var(--panel); pointer-events: none;
+}
+.application-triple .application-screen::after { left: calc(33.333% - 1px); }
+.application-triple .application-screen::before { left: calc(66.667% - 1px); }
+.application-screen video, .application-mobile video { width: 100%; height: auto; display: block; }
+.application-mobile { display: none; }
+@media (max-width: 860px) {
+
+  .application-case { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .application-caption p { max-width: none; }
+}
+@media (max-width: 600px) {
+  .application-triple { display: none; }
+  .application-mobile { display: block; position: relative; overflow: hidden; border-radius: 5px; }
+  .application-grid-labels { position: absolute; z-index: 1; inset: 0; display: grid; grid-template-columns: repeat(2,1fr); grid-template-rows: repeat(2,1fr); pointer-events: none; }
+  .application-grid-labels span { align-self: start; justify-self: start; margin: 3px; padding: 2px 5px; font-size: 11px; line-height: 1.35; font-weight: 600; color: white; border-radius: 3px; background: #1f1d2bdd; }
+  .application-grid-labels span:nth-child(n+3) { background: #3b3064ed; }
+  .application-mobile::before, .application-mobile::after { content:""; position:absolute; z-index:1; background:var(--panel); pointer-events:none; }
+  .application-mobile::before { left:calc(50% - 1px); top:0; bottom:0; width:2px; }
+  .application-mobile::after { top:calc(50% - 1px); left:0; right:0; height:2px; }
+  .application-columns { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .application-cards img { transition: none; } }
+.picker-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+.picker-heading .application-label { margin: 0; }
+.case-paging { display: flex; align-items: center; gap: 3px; color: var(--muted); }
+.case-paging button { border: 1px solid var(--rule); background: transparent; border-radius: 5px; }
+.case-paging button:hover { color: var(--violet-ink); background: var(--tint); }

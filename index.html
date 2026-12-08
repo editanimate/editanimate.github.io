@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211e29">
+  <title>EditAnimate | Beyond Motion Copying: Instruction-Guided Character Animation via Instruction Contrast</title>
+  <meta name="description" content="EditAnimate animates a character photo from a reference video and edits its motion with a text instruction. Explore synchronized examples, the training method and benchmark results.">
+  <link rel="canonical" href="https://editanimate.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://editanimate.github.io/">
+  <meta property="og:title" content="EditAnimate · Beyond Motion Copying">
+  <meta property="og:description" content="Animate a character from a reference video, then change one part of its movement with a text instruction.">
+  <meta property="og:image" content="https://editanimate.github.io/assets/social-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="EditAnimate compares the same character swinging a leg with arms extended and with hands at the hips.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=12">
+  <link rel="stylesheet" href="assets/benchmark.css?v=10">
+  <script defer src="assets/case-cards.js?v=9"></script>
+  <script defer src="assets/media-url.js?v=1"></script>
+  <script defer src="assets/site.js?v=12"></script>
+  <script defer src="assets/findings.js?v=10"></script>
+  <link rel="stylesheet" href="assets/wall.css?v=9">
+  <script defer src="assets/wall.js?v=9"></script>
+  <link rel="stylesheet" href="assets/method.css?v=10">
+  <script defer src="assets/method.js?v=10"></script>
+  <link rel="stylesheet" href="assets/applications.css?v=9">
+  <script defer src="assets/applications.js?v=9"></script>
+  <noscript><link rel="stylesheet" href="assets/applications-static.css?v=9"></noscript>
+</head>
+<body id="top">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 40 34">
+      <g fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+        <path d="m4 11 6-6 7 1M3 16l-1 8 7 1M10 11l5-7 7 1M9 17l-1 9 7 1"/>
+        <path d="m17 8 19 2-3 20-19-2z"/>
+      </g>
+      <path d="m22 14 7 5-8 3z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></symbol>
+  </svg>
+
+
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header over-wall"><div class="wrap nav-inner">
+    <a class="brand" href="#top" aria-label="EditAnimate home"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg><span>EditAnimate</span></a>
+    <button class="nav-toggle" type="button" aria-controls="project-nav" aria-expanded="false" hidden>Sections <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
+    <nav id="project-nav" aria-label="Project navigation">
+      <a href="#teaser">Teaser</a><a href="#examples">Examples</a><a href="#method">Method</a><a href="#results">Results</a><a href="#applications">Applications</a>
+
+    </nav>
+  </div></header>
+
+  <main id="main">
+    <section class="hero masthead" aria-labelledby="project-title">
+      <div class="wrap hero-layout">
+      <div class="hero-copy">
+        <h1 id="project-title">Edit<span>Animate</span></h1>
+        <p class="paper-title">Beyond Motion Copying: <span class="keep">Instruction-Guided</span> Character Animation via Instruction Contrast</p>
+        <p class="lede">Use a reference video to animate a character photo, then edit one part of the motion with text.</p>
+      </div>
+      <figure class="motion-reel" aria-label="Motion comparisons">
+        <figcaption class="reel-caption"><span class="reel-key">Instruction</span>
+          <span id="reel-title" aria-live="polite">Keep your hands resting on your hips the entire time</span>
+        </figcaption>
+        <div class="reel-stage">
+          <div class="reel-slide" data-title="Keep your hands resting on your hips the entire time">
+            <div class="reel-labels"><span>Copy motion</span><span>Edited motion</span></div>
+            <video data-src="assets/reel/balance.mp4" poster="assets/reel/balance.webp" width="1248" height="360" muted playsinline loop preload="none" aria-label="Both panels show the same character on a bridge swinging his leg. In the copy his arm extends for balance. In the edit his hands stay on his hips."></video>
+          </div>
+          <div class="reel-slide" hidden data-title="Copy the leg sweep">
+            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <video data-src="assets/reel/floorwork.mp4" data-poster="assets/reel/floorwork.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="Both dancers plant a hand and sweep their legs, outdoors in the reference and in a gym in the output."></video>
+          </div>
+          <div class="reel-slide" hidden data-title="Copy the goat’s jump">
+            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <video data-src="assets/reel/origami.mp4" data-poster="assets/reel/origami.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="A filmed goat and a folded-paper goat jump from a rock."></video>
+          </div>
+          <div class="reel-slide" hidden data-title="Move the person on the left">
+            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <video data-src="assets/reel/left-performer.mp4" data-poster="assets/reel/left-performer.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="A solo dancer lunges. The person on the left follows while their partner stands still."></video>
+          </div>
+          <div class="reel-slide" hidden data-title="Keep hands at chin level all the time.">
+            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <video data-src="assets/reel/karate.mp4" data-poster="assets/reel/karate.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="A street dancer lowers a hand during a dip. A martial artist follows the footwork with both hands raised beside the face."></video>
+          </div>
+          <div class="reel-slide" hidden data-title="Copy the dog’s leap">
+            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <video data-src="assets/reel/toy.mp4" data-poster="assets/reel/toy.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="A dog leaps for a disc and a tin triceratops makes the jump."></video>
+          </div>
+          <div class="reel-slide" hidden data-title="Squat lower">
+            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <video data-src="assets/reel/squat.mp4" data-poster="assets/reel/squat.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="The character on a road squats lower than the reference performer."></video>
+          </div>
+          <div class="reel-slide" hidden data-title="Copy the dance">
+            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <video data-src="assets/reel/raccoon.mp4" data-poster="assets/reel/raccoon.webp" width="1040" height="300" muted playsinline loop preload="none" aria-label="An illustrated raccoon lifts its arm and turns with the filmed dancer."></video>
+          </div>
+        </div>
+        <div class="reel-bar">
+          <div class="playback-controls" data-controls="reel" hidden>
+            <button type="button" class="motion-toggle"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+            <span class="play-status" role="status"></span>
+          </div>
+          <noscript><a href="assets/reel/balance.mp4">Play comparison</a></noscript>
+          <div class="reel-paging" hidden>
+            <button type="button" data-step="-1" aria-label="Previous comparison"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <span id="reel-position" aria-label="Comparison 1 of 8">1 / 8</span>
+            <button type="button" data-step="1" aria-label="Next comparison"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        </div>
+      </figure>
+      <div class="hero-actions"><a class="button" href="#examples">Explore edits <span aria-hidden="true">↓</span></a><a class="hero-film-link" href="#teaser">Watch teaser</a></div>
+      </div>
+    </section>
+    <div class="credits wrap">
+      <div class="credit-label micro">Authors</div>
+      <div class="credit-body">
+        <ul class="authors" aria-label="Authors in paper order">
+          <li>Luchao Qi<sup>1,2,*</sup></li><li>Ishan Rajendrakumar Dave<sup>2</sup></li><li>Jui-Hsien Wang<sup>2</sup></li><li>Jiaye Wu<sup>3</sup></li><li>Jun Myeong Choi<sup>1</sup></li><li>Rushikesh Zawar<sup>2</sup></li><li>Roni Sengupta<sup>1</sup></li><li>Xue Bai<sup>2</sup></li>
+        </ul>
+        <div class="institutions"><span><sup>1</sup> UNC Chapel Hill</span><span><sup>2</sup> Adobe</span><span><sup>3</sup> University of Maryland</span><span class="credit-note">* Work done during an internship at Adobe</span></div>
+      </div>
+    </div>
+    <section class="wrap overview" id="overview" aria-labelledby="overview-title">
+      <div class="overview-copy">
+        <p class="kicker">Overview</p>
+        <h2 id="overview-title">What changes <em>with the instruction?</em></h2>
+        <p>One photo and one dance in a tunnel produce three versions of the same footwork. Watch the hands as the character copies the dancer, rests them on the hips or brings them up to the chin.</p>
+        <details class="disclosure"><summary>Read the abstract <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Character image animation aims to animate a character in a still image using the motion from a reference video, and existing methods are designed to reproduce this motion faithfully. However, creators often need to modify specific motion attributes in real-world videos, such as the direction of movement or the pose of a limb, while preserving the rest of the motion. We present EditAnimate, a method that follows the reference video while making edits specified by a text instruction. We find that naively fine-tuning video generative models on pairs of videos with and without the requested edits leads to a failure we call the reference shortcut: the model tends to copy the reference motion and ignore the instruction. It occurs because the image and the reference video determine most of the target video, allowing the model to achieve a low training loss without following the instruction. To address this problem, we propose the instruction contrast, an additional term in the flow-matching objective that encourages the model to focus on fine-grained motion differences induced by the text instruction. Although fine-tuned only on rendered videos, EditAnimate generalizes to real people and filmed motions, as well as to cartoon and animal characters. On in-the-wild videos, it makes the requested edits while preserving the remaining reference motion better than all compared methods, including commercial systems.</p></details>
+      </div>
+      <div class="overview-film">
+      <figure class="film" id="teaser" aria-label="EditAnimate teaser">
+        <div class="film-screen">
+          <video id="teaser-video" src="assets/media/editanimate-teaser.mp4?v=47" data-compact-src="assets/media/teaser-720p.mp4?v=47" controls playsinline preload="none" width="1920" height="1080" poster="assets/posters/teaser.webp?v=47" aria-label="EditAnimate film, 47 seconds">
+            <track kind="captions" src="assets/media/teaser.en.vtt?v=47" srclang="en" label="English">
+            <track kind="chapters" src="assets/media/teaser.chapters.en.vtt?v=47" srclang="en" label="Chapters">
+          </video>
+          <button class="film-poster-hit" type="button" aria-label="Play teaser" hidden></button>
+          <span class="film-status" id="film-status" role="status" hidden></span>
+        </div>
+        <div class="chapters" hidden role="group" aria-label="Film chapters">
+          <button data-time="0" type="button" aria-current="true"><b>00:00</b> Why edits</button>
+          <button data-time="8" type="button"><b>00:08</b> Any control</button>
+          <button data-time="27" type="button"><b>00:27</b> Any application</button>
+        </div>
+      </figure>
+      </div>
+    </section>
+
+    <section class="wrap story-section examples" id="examples" aria-labelledby="experiment-heading">
+      <p class="kicker">Motion editing</p>
+      <h2 id="experiment-heading">Change one part of <em>the motion.</em></h2>
+      <p class="section-lede">Each example starts with a character photo and a reference video. See how a few words change the character’s gait, posture or hand position.</p>
+      <div class="motion-examples">
+        <div class="example-cards" role="tablist" aria-label="Motion edit examples" hidden>
+          <button id="pick-bridge" type="button" role="tab" aria-controls="bridge-example">
+            <img src="assets/examples/bridge-thumb.webp" width="224" height="129" loading="lazy" alt=""><span>Hands on hips</span>
+          </button>
+          <button id="pick-pace" type="button" role="tab" aria-controls="pace-example">
+            <img src="assets/examples/pace-thumb.webp" width="224" height="129" loading="lazy" alt=""><span>Walk faster</span>
+          </button>
+          <button id="pick-jacks" type="button" role="tab" aria-controls="jacks-example">
+            <img src="assets/examples/jacks-thumb.webp" width="224" height="129" loading="lazy" alt=""><span>Jumping jacks</span>
+          </button>
+          <button id="pick-karate" type="button" role="tab" aria-controls="karate-example">
+            <img src="assets/examples/karate-thumb.webp" width="224" height="129" loading="lazy" alt=""><span>Hands at chin level</span>
+          </button>
+          <button id="pick-stride" type="button" role="tab" aria-controls="stride-example">
+            <img src="assets/examples/stride-thumb.webp" width="224" height="129" loading="lazy" alt=""><span>Longer strides</span>
+          </button>
+          <button id="pick-squat" type="button" role="tab" aria-controls="squat-example">
+            <img src="assets/examples/squat-thumb.webp" width="224" height="129" loading="lazy" alt=""><span>Squat lower</span>
+          </button>
+        </div>
+        <div class="examples-stage">
+          <div class="motion-case" id="bridge-example" aria-labelledby="bridge-instruction">
+            <header class="case-heading"><h3 id="bridge-instruction">“Keep your hands resting on your hips the entire time”</h3><p>The reference performer extends an arm for balance. The character in yellow still swings his leg out when his hands move to his hips.</p></header>
+            <div class="scene-comparison" data-entry-frame="72">
+              <div class="scene-group"><span>Inputs</span></div>
+              <div class="scene-group scene-outputs"><span>EditAnimate outputs</span></div>
+                <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                  <img src="assets/examples/bridge-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="Man in yellow standing on a bridge railing"></figure>
+                <figure class="scene-ref"><figcaption>Reference video</figcaption>
+                  <video data-src="supplement/media/video-056.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-056.webp" aria-label="The reference performer extends an arm for balance while swinging a leg out."></video><noscript><img class="static-poster" src="assets/posters/video-056.webp" loading="lazy" alt="The reference performer extends an arm for balance while swinging a leg out."></noscript></figure>
+                <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
+                  <video data-src="supplement/media/video-055.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-055.webp" aria-label="Copy. The man in yellow swings a leg out and extends his arm for balance."></video><noscript><img class="static-poster" src="assets/posters/video-055.webp" loading="lazy" alt="Copy. The man in yellow swings a leg out and extends his arm for balance."></noscript></figure>
+                <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
+                  <video data-src="supplement/media/video-058.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-058.webp" aria-label="Edit. The man in yellow swings his leg out with his hands resting on his hips."></video><noscript><img class="static-poster" src="assets/posters/video-058.webp" loading="lazy" alt="Edit. The man in yellow swings his leg out with his hands resting on his hips."></noscript></figure>
+            </div>
+          <noscript><p class="static-links">Open clips · <a href="supplement/media/video-056.mp4">Reference video</a> · <a href="supplement/media/video-055.mp4">Copy the reference</a> · <a href="supplement/media/video-058.mp4">Follow the instruction</a></p></noscript>
+          </div>
+          <div class="motion-case" id="pace-example" aria-labelledby="pace-instruction">
+            <header class="case-heading"><h3 id="pace-instruction">“Do it faster and walk farther”</h3><p>The reference walker heads toward the water. On the road, the faster walker takes more steps and travels farther toward the horizon.</p></header>
+            <div class="scene-comparison" data-entry-frame="70">
+              <div class="scene-group"><span>Inputs</span></div>
+              <div class="scene-group scene-outputs"><span>EditAnimate outputs</span></div>
+                <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                  <img src="assets/examples/pace-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A person in black on an open road leading toward the mountains"></figure>
+                <figure class="scene-ref"><figcaption>Reference video</figcaption>
+                  <video data-src="supplement/media/video-078.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-078.webp" aria-label="A person walks away from the camera toward the shoreline."></video><noscript><img class="static-poster" src="assets/posters/video-078.webp" loading="lazy" alt="A person walks away from the camera toward the shoreline."></noscript></figure>
+                <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
+                  <video data-src="supplement/media/video-077.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-077.webp" aria-label="A person walks down the road at the pace of the beach reference."></video><noscript><img class="static-poster" src="assets/posters/video-077.webp" loading="lazy" alt="A person walks down the road at the pace of the beach reference."></noscript></figure>
+                <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
+                  <video data-src="supplement/media/video-079.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-079.webp" aria-label="The person steps faster and is farther down the road by the end of the clip."></video><noscript><img class="static-poster" src="assets/posters/video-079.webp" loading="lazy" alt="The person steps faster and is farther down the road by the end of the clip."></noscript></figure>
+            </div>
+          <noscript><p class="static-links">Open clips · <a href="supplement/media/video-078.mp4">Reference video</a> · <a href="supplement/media/video-077.mp4">Copy the reference</a> · <a href="supplement/media/video-079.mp4">Follow the instruction</a></p></noscript>
+          </div>
+          <div class="motion-case" id="jacks-example" aria-labelledby="jacks-instruction">
+            <header class="case-heading"><h3 id="jacks-instruction">Two hand positions for a jumping jack</h3><p>The legs keep opening and closing in both edits. In the first, the hands rise near the temples. In the second, they settle on the hips.</p></header>
+            <div class="scene-comparison" data-entry-frame="54">
+              <div class="scene-group"><span>Inputs</span></div>
+              <div class="scene-group scene-outputs"><span>EditAnimate outputs</span></div>
+                <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                  <img src="assets/examples/jacks-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman standing beside the curtains in a bright room"></figure>
+                <figure class="scene-ref"><figcaption>Reference video</figcaption>
+                  <video data-src="assets/examples/jacks-reference.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/jacks-reference.webp" aria-label="A woman outdoors performs jumping jacks, raising both arms overhead."></video><noscript><img class="static-poster" src="assets/posters/jacks-reference.webp" loading="lazy" alt="A woman outdoors performs jumping jacks, raising both arms overhead."></noscript></figure>
+                <figure class="scene-copy"><figcaption>Hands at chin level</figcaption>
+                  <video data-src="assets/examples/jacks-chin.mp4" data-role="edit-chin" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/jacks-chin.webp" aria-label="Requested edit: hands at chin level. The hands often reach as high as the temples while she jumps."></video><noscript><img class="static-poster" src="assets/posters/jacks-chin.webp" loading="lazy" alt="Requested edit: hands at chin level. The hands often reach as high as the temples while she jumps."></noscript></figure>
+                <figure class="scene-edit"><figcaption>Hands on hips</figcaption>
+                  <video data-src="assets/examples/jacks-hips.mp4" data-role="edit-hips" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/jacks-hips.webp" aria-label="Requested edit: hands resting on hips. Both legs keep jumping out and back in."></video><noscript><img class="static-poster" src="assets/posters/jacks-hips.webp" loading="lazy" alt="Requested edit: hands resting on hips. Both legs keep jumping out and back in."></noscript></figure>
+            </div>
+          <noscript><p class="static-links">Open clips · <a href="assets/examples/jacks-reference.mp4">Reference video</a> · <a href="assets/examples/jacks-chin.mp4">Hands at chin level</a> · <a href="assets/examples/jacks-hips.mp4">Hands on hips</a></p></noscript>
+          </div>
+          <div class="motion-case" id="karate-example" aria-labelledby="karate-instruction">
+            <header class="case-heading" id="loft-example"><h3 id="karate-instruction">“Keep hands at chin level all the time.”</h3><p>The martial artist follows the dancer’s knee lift and low step. As the dancer drops a hand toward the hip, the martial artist keeps both hands beside the face.</p></header>
+            <div class="scene-comparison single-edit" data-entry-frame="66">
+                <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                  <img src="assets/examples/karate-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A barefoot martial artist in a black uniform stands in a sunlit studio with one fist extended."></figure>
+                <figure class="scene-ref"><figcaption>Dance reference</figcaption>
+                  <video data-src="supplement/media/video-266.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-266.webp" aria-label="A dancer hops, steps wide and dips in front of a brick wall, lowering a hand on the dip."></video><noscript><img class="static-poster" src="assets/posters/video-266.webp" loading="lazy" alt="The dancer bends both knees and lowers a hand toward the hip."></noscript></figure>
+                <figure class="scene-edit"><figcaption>Edited motion</figcaption>
+                  <video data-src="supplement/media/video-288.mp4" data-role="edit" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-288.webp" aria-label="The martial artist follows the dancer’s steps with both hands raised beside the face."></video><noscript><img class="static-poster" src="assets/posters/video-288.webp" loading="lazy" alt="The martial artist bends both knees with both hands raised beside the face."></noscript></figure>
+            </div>
+          <noscript><p class="static-links">Open clips · <a href="supplement/media/video-266.mp4">Dance reference</a> · <a href="supplement/media/video-288.mp4">Edited motion</a></p></noscript>
+          </div>
+          <div class="motion-case" id="stride-example" aria-labelledby="stride-instruction">
+            <header class="case-heading"><h3 id="stride-instruction">“Walk longer steps”</h3><p>The hiker walks across a hillside. Look at the distance between the waterfront character’s feet as her front heel reaches the pavement.</p></header>
+            <div class="scene-comparison" data-entry-frame="40">
+              <div class="scene-group"><span>Inputs</span></div>
+              <div class="scene-group scene-outputs"><span>EditAnimate outputs</span></div>
+                <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                  <img src="assets/examples/stride-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman wearing white trousers beside the water under a bridge"></figure>
+                <figure class="scene-ref"><figcaption>Reference video</figcaption>
+                  <video data-src="supplement/media/video-067.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-067.webp" aria-label="A hiker crosses a grassy hillside in profile."></video><noscript><img class="static-poster" src="assets/posters/video-067.webp" loading="lazy" alt="A hiker crosses a grassy hillside in profile."></noscript></figure>
+                <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
+                  <video data-src="supplement/media/video-066.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-066.webp" aria-label="A woman walks beside the water, matching the reference gait."></video><noscript><img class="static-poster" src="assets/posters/video-066.webp" loading="lazy" alt="A woman walks beside the water, matching the reference gait."></noscript></figure>
+                <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
+                  <video data-src="supplement/media/video-068.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-068.webp" aria-label="The woman takes longer steps, reaching farther forward with her front foot."></video><noscript><img class="static-poster" src="assets/posters/video-068.webp" loading="lazy" alt="The woman takes longer steps, reaching farther forward with her front foot."></noscript></figure>
+            </div>
+          <noscript><p class="static-links">Open clips · <a href="supplement/media/video-067.mp4">Reference video</a> · <a href="supplement/media/video-066.mp4">Copy the reference</a> · <a href="supplement/media/video-068.mp4">Follow the instruction</a></p></noscript>
+          </div>
+          <div class="motion-case" id="squat-example" aria-labelledby="squat-instruction">
+            <header class="case-heading"><h3 id="squat-instruction">“Squat lower”</h3><p>Watch the hips as the reference performer squats. The character on the road sinks lower in the edit and holds the squat as the reference begins to rise.</p></header>
+            <div class="scene-comparison" data-entry-frame="47">
+              <div class="scene-group"><span>Inputs</span></div>
+              <div class="scene-group scene-outputs"><span>EditAnimate outputs</span></div>
+                <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                  <img src="assets/examples/squat-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="Person standing on a forest road"></figure>
+                <figure class="scene-ref"><figcaption>Reference video</figcaption>
+                  <video data-src="supplement/media/video-075.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-075.webp" aria-label="A performer squats and starts to rise in a snowy park."></video><noscript><img class="static-poster" src="assets/posters/video-075.webp" loading="lazy" alt="A performer squats and starts to rise in a snowy park."></noscript></figure>
+                <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
+                  <video data-src="supplement/media/video-074.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-074.webp" aria-label="Copy. The character on the road squats and rises with the reference performer."></video><noscript><img class="static-poster" src="assets/posters/video-074.webp" loading="lazy" alt="Copy. The character on the road squats and rises with the reference performer."></noscript></figure>
+                <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
+                  <video data-src="supplement/media/video-076.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" data-poster="assets/posters/video-076.webp" aria-label="Edit. The character lowers the hips farther and stays low as the reference rises."></video><noscript><img class="static-poster" src="assets/posters/video-076.webp" loading="lazy" alt="Edit. The character lowers the hips farther and stays low as the reference rises."></noscript></figure>
+            </div>
+          <noscript><p class="static-links">Open clips · <a href="supplement/media/video-075.mp4">Reference video</a> · <a href="supplement/media/video-074.mp4">Copy the reference</a> · <a href="supplement/media/video-076.mp4">Follow the instruction</a></p></noscript>
+          </div>
+        </div>
+      </div>
+      <div class="figure-tools">
+          <div class="playback-controls" data-controls="examples" hidden>
+            <button type="button" class="motion-toggle"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+            <span class="play-status" role="status"></span>
+          </div>
+          <a class="text-link" href="supplement/#edits">All motion edits <span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+
+    <section class="method-band" id="method" aria-labelledby="method-heading">
+      <div class="wrap story-section">
+        <p class="kicker">Method</p>
+        <h2 id="method-heading">A model can copy the walk and <em>miss “look up.”</em></h2>
+        <p class="section-lede pose-lede">Both models get the same photo and filmed walk. The walker looks straight ahead. With standard training, copying the walk already gets most of the video right, so the model can ignore the words “look up.” We call this the <strong>reference shortcut</strong>.</p>
+        <div class="pose-trials" role="group" aria-label="Figure 2. Each model animates the same photo and filmed walk under two different instructions.">
+          <figure class="pose-trial pose-flow" aria-labelledby="pose-flow-name">
+            <figcaption id="pose-flow-name">Standard training <span>(flow matching)</span></figcaption>
+            <div class="pose-pair">
+              <div class="pose-output">
+                <p class="pose-prompt"><span>Instruction</span> “Copy motion”</p>
+                <img src="assets/shortcut/flow-copy.jpg" alt="Copy motion with standard training. The man faces forward with his chin level." width="262" height="216" loading="lazy">
+              </div>
+              <svg class="pose-transition" viewBox="0 0 36 20" fill="none" aria-hidden="true"><path pathLength="1" d="M1 10h31m-8-8 8 8-8 8"/></svg>
+              <div class="pose-output">
+                <p class="pose-prompt"><span>Instruction</span> <b class="pose-word">“Look up”</b></p>
+                <div class="pose-detail">
+                  <img src="assets/shortcut/flow-edit.jpg" alt="Look up with standard training. His head remains at nearly the same angle." width="262" height="216" loading="lazy">
+                  <svg viewBox="0 0 262 216" preserveAspectRatio="none" fill="none" aria-hidden="true"><rect x="152" y="105" width="108" height="109" rx="1" pathLength="1"/></svg>
+                </div>
+              </div>
+            </div>
+            <p class="pose-verdict"><svg viewBox="0 0 24 20" fill="none" aria-hidden="true"><path pathLength="1" d="M2 12h18m-5-5 5 5-5 5"/></svg>The head stays level under both instructions.</p>
+          </figure>
+          <figure class="pose-trial pose-contrast" aria-labelledby="pose-contrast-name">
+            <figcaption id="pose-contrast-name">EditAnimate</figcaption>
+            <div class="pose-pair">
+              <div class="pose-output">
+                <p class="pose-prompt"><span>Instruction</span> “Copy motion”</p>
+                <img src="assets/shortcut/contrast-copy.jpg" alt="Copy motion with EditAnimate. The chin is level." width="262" height="216" loading="lazy">
+              </div>
+              <svg class="pose-transition" viewBox="0 0 36 20" fill="none" aria-hidden="true"><path pathLength="1" d="M1 10h31m-8-8 8 8-8 8"/></svg>
+              <div class="pose-output">
+                <p class="pose-prompt"><span>Instruction</span> <b class="pose-word">“Look up”</b></p>
+                <div class="pose-detail">
+                  <img src="assets/shortcut/contrast-edit.jpg" alt="Look up with EditAnimate. The man tilts his head back and raises his chin." width="262" height="216" loading="lazy">
+                  <svg viewBox="0 0 262 216" preserveAspectRatio="none" fill="none" aria-hidden="true"><rect x="152" y="105" width="108" height="109" rx="1" pathLength="1"/></svg>
+                </div>
+              </div>
+            </div>
+            <p class="pose-verdict"><svg viewBox="0 0 24 20" fill="none" aria-hidden="true"><path pathLength="1" d="M2 12h18m-5-5 5 5-5 5"/></svg>With “look up,” the chin lifts.</p>
+          </figure>
+        </div>
+        <div class="contrast-evidence">
+          <div class="contrast-idea">
+            <h3>Teach the model what the words change</h3>
+            <p>During training we show the model two versions of the same walk, one for each instruction. <strong>Instruction contrast</strong> teaches it to reproduce the difference between the two examples. The character and stride stay the same. What changes is the tilt of the head.</p>
+          </div>
+          <div class="contrast-results">
+            <p>We trained both models on the same examples for 1,000 updates. Adding instruction contrast made edits more reliable and more precise.</p>
+            <table class="contrast-numbers">
+              <caption class="sr-only">Effect of adding instruction contrast to the same training run</caption>
+              <thead><tr><td></td><th scope="col">Standard training</th><th scope="col">With contrast</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Requested edits made <small>Real videos</small></th><td>54%</td><td>87%</td></tr>
+                <tr><th scope="row">Average distance from the target joint position <small>Edited joints in rendered videos</small></th><td>190 mm</td><td>103 mm</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <details class="disclosure method-detail">
+          <summary>Training objective and model diagram <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+          <figure>
+            <img src="assets/method-overview.webp" width="1900" height="883" loading="lazy" decoding="async" alt="Training diagram. On the left the model denoises a target given a character image, reference video and instruction. On the right two instructions share a noisy input and model weights. Their predicted velocity difference is trained to match the target difference.">
+            <figcaption>Both training targets share the character and reference motion. The model sees the same noisy input with two different instructions. At high noise levels, instruction contrast adds a loss on the difference between its two velocity predictions.</figcaption>
+          </figure>
+        </details>
+      </div>
+    </section>
+
+    <section class="wrap story-section findings" id="results" aria-labelledby="findings">
+      <p class="kicker">Benchmark results</p>
+      <h2 id="findings">Measuring the edit <em>and the motion.</em></h2>
+      <p class="section-lede">On filmed movements, we check whether the requested edit appears and the character keeps the rest of the motion. On rendered clips, we compare the character’s joints with a target video for both copying and editing.</p>
+      <div class="bm-grid">
+        <article class="bm-panel" aria-labelledby="bm-real-title">
+          <div class="bm-heading"><h3 id="bm-real-title">Real-world videos</h3></div>
+          <div class="bm-lead"><p class="bm-stat">76<span>%</span></p><p class="bm-outcome">of real-world edit requests pass both checks</p></div>
+          <p class="bm-result">A vision-language model checks the requested edit and the remaining motion on 435 requests. MiniMax H3 and Gemini Omni Flash 1.2 each reach 61%.</p>
+          <figure aria-labelledby="bm-real-title bm-real-legend">
+            <figcaption class="bm-legend" id="bm-real-legend">Success rate · Higher is better</figcaption>
+            <table class="bm-chart" data-cohort="real"><caption class="sr-only">Real-world success rates, percentages</caption>
+              <colgroup><col class="bm-name-col"><col class="bm-num-col"><col class="bm-num-col"><col class="bm-bar-col"></colgroup>
+              <thead><tr><th scope="col">Method</th><th scope="col">Edit</th><th scope="col">Motion</th><th scope="col">Both ↑ <span class="bm-scale">0–100%</span></th></tr></thead>
+              <tbody aria-label="Models and pipelines">
+                <tr class="bm-ours" data-model="EditAnimate" data-detail="Mean facing error 32°."><th scope="row">EditAnimate</th><td>87%</td><td>84%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:76.00%"></i></span><b>76%</b></span></td></tr>
+                <tr data-model="MiniMax H3" data-detail="15 percentage points below EditAnimate. Mean facing error 40°."><th scope="row">MiniMax H3</th><td>71%</td><td>80%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:61.00%"></i></span><b>61%</b></span></td></tr>
+                <tr data-model="Caption relay" data-detail="41 percentage points below EditAnimate. Mean facing error 38°."><th scope="row">Caption relay</th><td>62%</td><td>51%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:35.00%"></i></span><b>35%</b></span></td></tr>
+                <tr data-model="DisMo" data-detail="52 percentage points below EditAnimate. Mean facing error 32°."><th scope="row">DisMo</th><td>34%</td><td>60%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:24.00%"></i></span><b>24%</b></span></td></tr>
+                <tr data-model="VACE" data-detail="62 percentage points below EditAnimate. Mean facing error 84°."><th scope="row">VACE</th><td>16%</td><td>84%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:14.00%"></i></span><b>14%</b></span></td></tr>
+                <tr data-model="UniAnimate-DiT" data-detail="63 percentage points below EditAnimate. Mean facing error 51°."><th scope="row">UniAnimate-DiT</th><td>18%</td><td>67%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:13.00%"></i></span><b>13%</b></span></td></tr>
+                <tr data-model="SCAIL-2" data-detail="67 percentage points below EditAnimate. Mean facing error 62°."><th scope="row">SCAIL-2</th><td>11%</td><td>72%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:9.00%"></i></span><b>9%</b></span></td></tr>
+                <tr data-model="Video-As-Prompt" data-detail="68 percentage points below EditAnimate. Mean facing error 52°."><th scope="row">Video-As-Prompt</th><td>29%</td><td>29%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:8.00%"></i></span><b>8%</b></span></td></tr>
+                <tr data-model="3D cascade" data-detail="68 percentage points below EditAnimate. Mean facing error 65°."><th scope="row">3D cascade</th><td>27%</td><td>30%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:8.00%"></i></span><b>8%</b></span></td></tr>
+                <tr data-model="Wan-Animate-2" data-detail="69 percentage points below EditAnimate. Mean facing error 73°."><th scope="row">Wan-Animate-2</th><td>13%</td><td>65%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:7.00%"></i></span><b>7%</b></span></td></tr>
+              </tbody>
+              <tbody aria-label="Commercial APIs">
+                <tr class="bm-group"><th scope="rowgroup" colspan="4">Commercial APIs · in paper order</th></tr>
+                <tr data-model="Kling 4.0" data-detail="39 percentage points below EditAnimate. Mean facing error 38°."><th scope="row">Kling 4.0</th><td>46%</td><td>86%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:37.00%"></i></span><b>37%</b></span></td></tr>
+                <tr data-model="Gemini Omni Flash 1.2" data-detail="15 percentage points below EditAnimate. Mean facing error 41°."><th scope="row">Gemini Omni Flash 1.2</th><td>80%</td><td>72%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:61.00%"></i></span><b>61%</b></span></td></tr>
+                <tr data-model="Runway Aleph 2" data-detail="39 percentage points below EditAnimate. Mean facing error 47°."><th scope="row">Runway Aleph 2</th><td>55%</td><td>60%</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:37.00%"></i></span><b>37%</b></span></td></tr>
+              </tbody>
+            </table>
+          </figure>
+          <p class="bm-notes">“Edit” checks the requested change. “Motion” checks the rest of the reference movement. A clip counts toward “Both” only when it passes each check.</p>
+          <details class="bm-extra">
+              <summary>Facing direction on real videos<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>Mean absolute difference between the predicted torso direction and its expected facing, in degrees.</p>
+              <table><caption class="sr-only">Facing direction on real videos</caption><thead><tr><th scope="col">Method</th><th scope="col">Facing error ↓</th></tr></thead><tbody>
+                <tr class="bm-ours"><th scope="row">EditAnimate</th><td>32°</td></tr>
+                <tr><th scope="row">MiniMax H3</th><td>40°</td></tr>
+                <tr><th scope="row">Caption relay</th><td>38°</td></tr>
+                <tr><th scope="row">DisMo</th><td>32°</td></tr>
+                <tr><th scope="row">VACE</th><td>84°</td></tr>
+                <tr><th scope="row">UniAnimate-DiT</th><td>51°</td></tr>
+                <tr><th scope="row">SCAIL-2</th><td>62°</td></tr>
+                <tr><th scope="row">Video-As-Prompt</th><td>52°</td></tr>
+                <tr><th scope="row">3D cascade</th><td>65°</td></tr>
+                <tr><th scope="row">Wan-Animate-2</th><td>73°</td></tr>
+                <tr><th scope="row">Kling 4.0</th><td>38°</td></tr>
+                <tr><th scope="row">Gemini Omni Flash 1.2</th><td>41°</td></tr>
+                <tr><th scope="row">Runway Aleph 2</th><td>47°</td></tr>
+              </tbody></table>
+            </details>
+        </article>
+        <article class="bm-panel" aria-labelledby="bm-rendered-title">
+          <div class="bm-heading"><h3 id="bm-rendered-title">Rendered motions</h3></div>
+          <div class="bm-lead"><p class="bm-stat">103<span> mm</span></p><p class="bm-outcome">mean edited-joint error for EditAnimate</p></div>
+          <p class="bm-result">MiniMax H3 averages 177 mm on edited joints. When asked to copy the whole motion, EditAnimate averages 81 mm and MiniMax H3 averages 115 mm.</p>
+          <figure aria-labelledby="bm-rendered-title bm-rendered-legend">
+            <figcaption class="bm-legend" id="bm-rendered-legend">Joint error in mm · Lower is better</figcaption>
+            <table class="bm-chart" data-cohort="rendered"><caption class="sr-only">Rendered joint errors, millimetres</caption>
+              <colgroup><col class="bm-name-col"><col class="bm-num-col"><col class="bm-num-col"><col class="bm-bar-col"></colgroup>
+              <thead><tr><th scope="col">Method</th><th scope="col">Copy</th><th scope="col">Unedited</th><th scope="col">Edited ↓ <span class="bm-scale">0–350 mm</span></th></tr></thead>
+              <tbody aria-label="Models and pipelines">
+                <tr class="bm-ours" data-model="EditAnimate" data-detail="PSNR 25.90 dB."><th scope="row">EditAnimate</th><td>81</td><td>81</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:29.43%"></i></span><b>103</b></span></td></tr>
+                <tr data-model="MiniMax H3" data-detail="74 mm more edited-joint error than EditAnimate. PSNR 24.25 dB."><th scope="row">MiniMax H3</th><td>115</td><td>104</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:50.57%"></i></span><b>177</b></span></td></tr>
+                <tr data-model="Caption relay" data-detail="105 mm more edited-joint error than EditAnimate. PSNR 23.85 dB."><th scope="row">Caption relay</th><td>146</td><td>134</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:59.43%"></i></span><b>208</b></span></td></tr>
+                <tr data-model="DisMo" data-detail="139 mm more edited-joint error than EditAnimate. PSNR 24.80 dB."><th scope="row">DisMo</th><td>124</td><td>110</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:69.14%"></i></span><b>242</b></span></td></tr>
+                <tr data-model="Video-As-Prompt" data-detail="173 mm more edited-joint error than EditAnimate. PSNR 23.32 dB."><th scope="row">Video-As-Prompt</th><td>173</td><td>156</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:78.86%"></i></span><b>276</b></span></td></tr>
+                <tr data-model="3D cascade" data-detail="180 mm more edited-joint error than EditAnimate. PSNR 22.69 dB."><th scope="row">3D cascade</th><td>157</td><td>184</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:80.86%"></i></span><b>283</b></span></td></tr>
+                <tr data-model="SCAIL-2" data-detail="181 mm more edited-joint error than EditAnimate. PSNR 22.49 dB."><th scope="row">SCAIL-2</th><td>157</td><td>141</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:81.14%"></i></span><b>284</b></span></td></tr>
+                <tr data-model="UniAnimate-DiT" data-detail="191 mm more edited-joint error than EditAnimate. PSNR 23.58 dB."><th scope="row">UniAnimate-DiT</th><td>170</td><td>152</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:84.00%"></i></span><b>294</b></span></td></tr>
+                <tr data-model="Wan-Animate-2" data-detail="195 mm more edited-joint error than EditAnimate. PSNR 23.75 dB."><th scope="row">Wan-Animate-2</th><td>157</td><td>148</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:85.14%"></i></span><b>298</b></span></td></tr>
+                <tr data-model="VACE" data-detail="235 mm more edited-joint error than EditAnimate. PSNR 11.90 dB."><th scope="row">VACE</th><td>193</td><td>186</td><td><span class="bm-measure"><span class="bm-track" aria-hidden="true"><i class="bm-fill" style="width:96.57%"></i></span><b>338</b></span></td></tr>
+              </tbody>
+            </table>
+          </figure>
+          <p class="bm-notes">The 130 edits have separate measurements for the joints the instruction changes and those it leaves alone. Copy measures all joints on another 30 clips.</p>
+          <details class="bm-extra">
+              <summary>Image and video quality on rendered clips<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+              <p>Frame and video metrics compare each generated clip with its rendered target. PSNR is in decibels.</p>
+              <table><caption class="sr-only">Image and video quality on rendered clips</caption><thead><tr><th scope="col">Method</th><th scope="col">PSNR ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th><th scope="col">FVD ↓</th></tr></thead><tbody>
+                <tr class="bm-ours"><th scope="row">EditAnimate</th><td>25.90</td><td>0.964</td><td>0.072</td><td>51</td></tr>
+                <tr><th scope="row">MiniMax H3</th><td>24.25</td><td>0.953</td><td>0.121</td><td>84</td></tr>
+                <tr><th scope="row">Caption relay</th><td>23.85</td><td>0.955</td><td>0.113</td><td>156</td></tr>
+                <tr><th scope="row">DisMo</th><td>24.80</td><td>0.958</td><td>0.123</td><td>137</td></tr>
+                <tr><th scope="row">Video-As-Prompt</th><td>23.32</td><td>0.957</td><td>0.124</td><td>432</td></tr>
+                <tr><th scope="row">3D cascade</th><td>22.69</td><td>0.951</td><td>0.161</td><td>150</td></tr>
+                <tr><th scope="row">SCAIL-2</th><td>22.49</td><td>0.949</td><td>0.158</td><td>152</td></tr>
+                <tr><th scope="row">UniAnimate-DiT</th><td>23.58</td><td>0.952</td><td>0.117</td><td>135</td></tr>
+                <tr><th scope="row">Wan-Animate-2</th><td>23.75</td><td>0.957</td><td>0.137</td><td>135</td></tr>
+                <tr><th scope="row">VACE</th><td>11.90</td><td>0.727</td><td>0.522</td><td>1206</td></tr>
+              </tbody></table>
+            </details>
+        </article>
+      </div>
+      <p class="benchmark-link"><a class="text-link" href="supplement/#comparisons">Compare the baseline videos <span aria-hidden="true">↗</span></a></p>
+      <div class="study-notes"><p class="human-note"><strong>What did human raters prefer?</strong> In a blinded comparison with MiniMax H3, raters preferred EditAnimate on instruction following in 59% of votes. On motion preservation, each received 38%.</p>
+        <p class="human-note"><strong>When does an edit fail?</strong> If a breakdancer uses their hands to support their weight, asking for hands at chin level can leave the generated body suspended above the ground.</p></div>
+    </section>
+
+    <section class="applications-band" id="applications" aria-labelledby="applications-heading">
+      <div class="wrap story-section applications">
+        <header class="applications-intro"><p class="kicker">Applications</p>
+          <h2 id="applications-heading">From dancers to <em>robot hands</em></h2>
+          <p>Choose who moves in a group, give a porcelain figure a dancer’s handplant or make a step throw up water.</p>
+        </header>
+        <div class="application-picker">
+          <div class="picker-heading"><p class="application-label" id="application-inputs">Input images</p>
+            <div class="case-paging" hidden>
+              <button type="button" data-step="-1" aria-label="Previous application"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+              <span class="case-position" aria-live="polite"></span>
+              <button type="button" data-step="1" aria-label="Next application"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            </div>
+          </div>
+          <div class="application-cards" role="tablist" aria-labelledby="application-inputs">
+            <button type="button" role="tab" id="choose-ensemble" aria-controls="application-ensemble" aria-selected="true" tabindex="0"><img src="assets/applications/ensemble-image.webp" alt="" loading="lazy" width="346" height="200"><span>Two people</span></button>
+            <button type="button" role="tab" id="choose-ceramic" aria-controls="application-ceramic" aria-selected="false" tabindex="-1"><img src="assets/applications/ceramic-image.webp" alt="" loading="lazy" width="346" height="200"><span>Porcelain dancer</span></button>
+            <button type="button" role="tab" id="choose-dust" aria-controls="application-dust" aria-selected="false" tabindex="-1"><img src="assets/applications/dust-image.webp" alt="" loading="lazy" width="346" height="200"><span>Dusty road</span></button>
+            <button type="button" role="tab" id="choose-triceratops" aria-controls="application-triceratops" aria-selected="false" tabindex="-1"><img src="assets/applications/triceratops-image.webp" alt="" loading="lazy" width="346" height="200"><span>Tin triceratops</span></button>
+            <button type="button" role="tab" id="choose-robot" aria-controls="application-robot" aria-selected="false" tabindex="-1"><img src="assets/applications/robot-image.webp" alt="" loading="lazy" width="346" height="200"><span>Robot hand</span></button>
+            <button type="button" role="tab" id="choose-camera" aria-controls="application-camera" aria-selected="false" tabindex="-1"><img src="assets/applications/camera-image.webp" alt="" loading="lazy" width="346" height="200"><span>Mountain hiker</span></button>
+            <button type="button" role="tab" id="choose-water" aria-controls="application-water" aria-selected="false" tabindex="-1"><img src="assets/applications/water-image.webp" alt="" loading="lazy" width="346" height="200"><span>Shallow water</span></button>
+            <button type="button" role="tab" id="choose-group" aria-controls="application-group" aria-selected="false" tabindex="-1"><img src="assets/applications/group-image.webp" alt="" loading="lazy" width="346" height="200"><span>Desert dancer</span></button>
+            <button type="button" role="tab" id="choose-raccoon" aria-controls="application-raccoon" aria-selected="false" tabindex="-1"><img src="assets/applications/raccoon-image.webp" alt="" loading="lazy" width="346" height="200"><span>Raccoon</span></button>
+            <button type="button" role="tab" id="choose-dragon" aria-controls="application-dragon" aria-selected="false" tabindex="-1"><img src="assets/applications/dragon-image.webp" alt="" loading="lazy" width="346" height="200"><span>Toy dragon</span></button>
+            <button type="button" role="tab" id="choose-goat" aria-controls="application-goat" aria-selected="false" tabindex="-1"><img src="assets/applications/goat-image.webp" alt="" loading="lazy" width="346" height="200"><span>Origami goat</span></button>
+            <button type="button" role="tab" id="choose-puppet" aria-controls="application-puppet" aria-selected="false" tabindex="-1"><img src="assets/applications/puppet-image.webp" alt="" loading="lazy" width="346" height="200"><span>Wooden mannequin</span></button>
+            <button type="button" role="tab" id="choose-penguin" aria-controls="application-penguin" aria-selected="false" tabindex="-1"><img src="assets/applications/penguin-image.webp" alt="" loading="lazy" width="346" height="200"><span>Penguin</span></button>
+          </div>
+        </div>
+        <div class="application-stage">
+          <div class="application-case" id="application-ensemble" aria-labelledby="choose-ensemble">
+            <noscript><figure class="application-input-still"><img src="assets/applications/ensemble-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Two people</figcaption></figure></noscript>
+            <div class="application-caption"><h3>Choose who moves</h3><p>The photo shows two people in a forest. Change just “left” to “right” in the instruction and the other person takes the step.</p></div>
+            <figure class="application-visual application-triple">
+              <figcaption class="application-columns"><span>Reference motion</span><span>Left person moves</span><span>Right person moves</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/ensemble.mp4" data-poster="assets/applications/ensemble-pair.webp" width="1248" height="240" aria-label="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step."></video><noscript><img class="static-poster" src="assets/applications/ensemble-pair.webp" loading="lazy" alt="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step."></noscript></div>
+            </figure>
+            <figure class="application-visual application-mobile">
+              <figcaption class="application-grid-labels"><span>Character photo</span><span>Reference motion</span><span>Left person moves</span><span>Right person moves</span></figcaption>
+              <video muted playsinline preload="none" data-src="assets/applications/ensemble-mobile.mp4" data-poster="assets/applications/ensemble-mobile.webp" width="832" height="480" aria-label="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step."></video><noscript><img class="static-poster" src="assets/applications/ensemble-mobile.webp" loading="lazy" alt="A dancer lunges in the reference, followed by two versions in which the person on the left or right takes the step."></noscript>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/ensemble.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-ceramic" aria-labelledby="choose-ceramic" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/ceramic-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Porcelain dancer</figcaption></figure></noscript>
+            <div class="application-caption"><h3>A handplant in porcelain</h3><p>The dancer plants a palm and swings both legs overhead. The porcelain figure follows the turn and lands on its feet.</p></div>
+            <figure class="application-visual">
+              <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/ceramic.mp4" data-poster="assets/applications/ceramic-pair.webp" width="832" height="240" aria-label="A costumed dancer kicks over one hand while a porcelain figure performs the turn."></video><noscript><img class="static-poster" src="assets/applications/ceramic-pair.webp" loading="lazy" alt="A costumed dancer kicks over one hand while a porcelain figure performs the turn."></noscript></div>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/ceramic.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-dust" aria-labelledby="choose-dust" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/dust-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Dusty road</figcaption></figure></noscript>
+            <div class="application-caption"><h3>A sweep kicks up dust</h3><p>Both outputs follow the same floorwork. In the second, the instruction asks for bursts of dust where the dancer touches the ground.</p></div>
+            <figure class="application-visual application-triple">
+              <figcaption class="application-columns"><span>Reference motion</span><span>No dust</span><span>More dust</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/dust.mp4" data-poster="assets/applications/dust-pair.webp" width="1248" height="240" aria-label="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep."></video><noscript><img class="static-poster" src="assets/applications/dust-pair.webp" loading="lazy" alt="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep."></noscript></div>
+            </figure>
+            <figure class="application-visual application-mobile">
+              <figcaption class="application-grid-labels"><span>Character photo</span><span>Reference motion</span><span>No dust</span><span>More dust</span></figcaption>
+              <video muted playsinline preload="none" data-src="assets/applications/dust-mobile.mp4" data-poster="assets/applications/dust-mobile.webp" width="832" height="480" aria-label="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep."></video><noscript><img class="static-poster" src="assets/applications/dust-mobile.webp" loading="lazy" alt="A hand-supported leg sweep, its animation on a dirt road, and an edit with dust rising along the sweep."></noscript>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/dust.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-triceratops" aria-labelledby="choose-triceratops" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/triceratops-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Tin triceratops</figcaption></figure></noscript>
+            <div class="application-caption"><h3>A toy takes a dog’s leap</h3><p>The dog jumps for a flying disc. Watch the tin toy lift its front legs and turn in midair.</p></div>
+            <figure>
+              <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/triceratops.mp4" data-poster="assets/applications/triceratops-pair.webp" width="1144" height="330" aria-label="Dog leaping for a flying disc, alongside tin triceratops jumping on a tabletop"></video><noscript><img class="static-poster" src="assets/applications/triceratops-pair.webp" loading="lazy" alt="Dog leaping for a flying disc, alongside tin triceratops jumping on a tabletop"></noscript></div>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/triceratops.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-robot" aria-labelledby="choose-robot" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/robot-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Robot hand</figcaption></figure></noscript>
+            <div class="application-caption"><h3>A robot releases a pencil</h3><p>The filmed hand supplies the reference. Generation starts from a hand-built video guide of the robot dropping the pencil into the cup.</p></div>
+            <figure>
+              <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/robot.mp4" data-poster="assets/applications/robot-pair.webp" width="1144" height="330" aria-label="Human hand moving a pencil over a cup, alongside robot hand releasing a pencil into the cup"></video><noscript><img class="static-poster" src="assets/applications/robot-pair.webp" loading="lazy" alt="Human hand moving a pencil over a cup, alongside robot hand releasing a pencil into the cup"></noscript></div>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/robot.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-camera" aria-labelledby="choose-camera" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/camera-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Mountain hiker</figcaption></figure></noscript>
+            <div class="application-caption"><h3>A dance on a mountain ridge</h3><p>A dancer moves through the reference shot. The hiker steps and gestures in a new landscape as the framing shifts.</p></div>
+            <figure class="application-visual">
+              <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/camera.mp4" data-poster="assets/applications/camera-pair.webp" width="832" height="240" aria-label="A dancer lit in magenta supplies the moving-camera reference for an outdoor hiker."></video><noscript><img class="static-poster" src="assets/applications/camera-pair.webp" loading="lazy" alt="A dancer lit in magenta supplies the moving-camera reference for an outdoor hiker."></noscript></div>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/camera.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-water" aria-labelledby="choose-water" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/water-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Shallow water</figcaption></figure></noscript>
+            <div class="application-caption"><h3>From ripples to splashes</h3><p>The first output leaves ripples around the character’s feet. Asking for spray at each step sends water higher into the air.</p></div>
+            <figure class="application-visual application-triple">
+              <figcaption class="application-columns"><span>Reference motion</span><span>Ripples</span><span>More splash</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/water.mp4" data-poster="assets/applications/water-pair.webp" width="1248" height="240" aria-label="Reference footwork alongside animations with ripples or larger splashes."></video><noscript><img class="static-poster" src="assets/applications/water-pair.webp" loading="lazy" alt="Reference footwork alongside animations with ripples or larger splashes."></noscript></div>
+            </figure>
+            <figure class="application-visual application-mobile">
+              <figcaption class="application-grid-labels"><span>Character photo</span><span>Reference motion</span><span>Ripples</span><span>More splash</span></figcaption>
+              <video muted playsinline preload="none" data-src="assets/applications/water-mobile.mp4" data-poster="assets/applications/water-mobile.webp" width="832" height="480" aria-label="Reference footwork alongside animations with ripples or larger splashes."></video><noscript><img class="static-poster" src="assets/applications/water-mobile.webp" loading="lazy" alt="Reference footwork alongside animations with ripples or larger splashes."></noscript>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/water.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-group" aria-labelledby="choose-group" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/group-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Desert dancer</figcaption></figure></noscript>
+            <div class="application-caption"><h3>Three dancers lead one</h3><p>The reference shows a trio performing together. A single character picks up their steps beside a car in the desert.</p></div>
+            <figure class="application-visual">
+              <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/group.mp4" data-poster="assets/applications/group-pair.webp" width="832" height="240" aria-label="A trio dancing in a studio, alongside one character dancing in the desert."></video><noscript><img class="static-poster" src="assets/applications/group-pair.webp" loading="lazy" alt="A trio dancing in a studio, alongside one character dancing in the desert."></noscript></div>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/group.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-raccoon" aria-labelledby="choose-raccoon" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/raccoon-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Raccoon</figcaption></figure></noscript>
+            <div class="application-caption"><h3>A dancer leads a cartoon raccoon</h3><p>As the dancer raises one arm and pivots, the raccoon reaches overhead and turns on its sneakers.</p></div>
+            <figure>
+              <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/raccoon.mp4" data-poster="assets/applications/raccoon-pair.webp" width="1144" height="330" aria-label="Dancer reaching up and turning in a red corridor, alongside cartoon raccoon reaching and turning"></video><noscript><img class="static-poster" src="assets/applications/raccoon-pair.webp" loading="lazy" alt="Dancer reaching up and turning in a red corridor, alongside cartoon raccoon reaching and turning"></noscript></div>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/raccoon.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-dragon" aria-labelledby="choose-dragon" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/dragon-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Toy dragon</figcaption></figure></noscript>
+            <div class="application-caption"><h3>A dragon borrows a dog’s gait</h3><p>A retriever runs along the beach. The toy dragon lifts its forelegs and bounds across the sand in the same rhythm.</p></div>
+            <figure class="application-visual">
+              <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/dragon.mp4" data-poster="assets/applications/dragon-pair.webp" width="832" height="240" aria-label="A running retriever and a small green toy dragon bounding on the beach."></video><noscript><img class="static-poster" src="assets/applications/dragon-pair.webp" loading="lazy" alt="A running retriever and a small green toy dragon bounding on the beach."></noscript></div>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/dragon.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-goat" aria-labelledby="choose-goat" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/goat-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Origami goat</figcaption></figure></noscript>
+            <div class="application-caption"><h3>A goat’s leap, folded in paper</h3><p>Both goats crouch on the rock, push off with their back legs and reach down with their front legs.</p></div>
+            <figure>
+              <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/goat.mp4" data-poster="assets/applications/goat-pair.webp" width="1144" height="330" aria-label="Filmed goat jumping down from a rock, alongside origami goat making the same jump"></video><noscript><img class="static-poster" src="assets/applications/goat-pair.webp" loading="lazy" alt="Filmed goat jumping down from a rock, alongside origami goat making the same jump"></noscript></div>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/goat.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-puppet" aria-labelledby="choose-puppet" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/puppet-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Wooden mannequin</figcaption></figure></noscript>
+            <div class="application-caption"><h3>A jump, a lunge and a reach</h3><p>The performer lifts a knee, hops, then lowers a hand toward the ground. A wooden mannequin follows each change in height.</p></div>
+            <figure class="application-visual">
+              <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/puppet.mp4" data-poster="assets/applications/puppet-pair.webp" width="832" height="240" aria-label="A jumping performer and a wooden mannequin move into a low reach."></video><noscript><img class="static-poster" src="assets/applications/puppet-pair.webp" loading="lazy" alt="A jumping performer and a wooden mannequin move into a low reach."></noscript></div>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/puppet.mp4">Play this comparison</a></noscript>
+          </div>
+          <div class="application-case" id="application-penguin" aria-labelledby="choose-penguin" hidden>
+            <noscript><figure class="application-input-still"><img src="assets/applications/penguin-image.webp" alt="" width="346" height="200" loading="lazy"><figcaption>Input image · Penguin</figcaption></figure></noscript>
+            <div class="application-caption"><h3>From a sidewalk to the snow</h3><p>The dancer steps to the side and folds both arms. The penguin follows with its feet and flippers.</p></div>
+            <figure>
+              <figcaption class="application-columns"><span>Reference motion</span><span>EditAnimate output</span></figcaption>
+              <div class="application-screen"><video muted playsinline preload="none" data-src="assets/applications/penguin.mp4" data-poster="assets/applications/penguin-pair.webp" width="1144" height="330" aria-label="Dancer stepping sideways on a sidewalk, alongside penguin moving its feet and flippers in the snow"></video><noscript><img class="static-poster" src="assets/applications/penguin-pair.webp" loading="lazy" alt="Dancer stepping sideways on a sidewalk, alongside penguin moving its feet and flippers in the snow"></noscript></div>
+            </figure>
+          <noscript><a class="text-link" href="assets/applications/penguin.mp4">Play this comparison</a></noscript>
+          </div>
+        </div>
+        <div class="figure-tools">
+          <div class="playback-controls" data-controls="applications" hidden>
+            <button type="button" class="motion-toggle"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
+            <span class="play-status" role="status"></span>
+          </div>
+          <a class="text-link" href="supplement/#applications">More applications <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="wrap footer-inner"><a class="brand" href="#top"><svg class="brand-mark" aria-hidden="true"><use href="#mark"/></svg><span>EditAnimate</span></a><nav aria-label="Research materials"><a href="supplement/">Supplementary gallery</a><a href="#top">Back to top ↑</a></nav></div></footer>
+</body>
+</html>

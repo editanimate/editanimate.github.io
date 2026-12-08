@@ -1,0 +1,285 @@
+"use strict";
+
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const teaser = document.querySelector("#teaser-video");
+if (matchMedia("(max-width: 760px)").matches || navigator.connection?.saveData) {
+  teaser.src = teaser.dataset.compactSrc;
+}
+const filmFile = teaser.getAttribute("src");
+const filmStatus = document.querySelector("#film-status");
+const chapterButtons = [...document.querySelectorAll(".chapters button")];
+let firstFilmLoad;
+let cueVersion = 0;
+
+async function loadFilmMetadata(newSource = false) {
+  if (!newSource && !teaser.error && teaser.readyState >= HTMLMediaElement.HAVE_METADATA) return;
+  await new Promise((resolve, reject) => {
+    const ready = () => { clean(); resolve(); };
+    const failed = () => { clean(); reject(new Error("The teaser could not load")); };
+    function clean() {
+      teaser.removeEventListener("loadedmetadata", ready);
+      teaser.removeEventListener("error", failed);
+    }
+    teaser.addEventListener("loadedmetadata", ready);
+    teaser.addEventListener("error", failed);
+    teaser.load();
+  });
+}
+async function prepareFilm() {
+  if (teaser.error) {
+    releaseUrl(teaser.getAttribute("src"));
+    teaser.src = filmFile;
+  }
+  teaser.preload = "metadata";
+  await loadFilmMetadata();
+  const ranges = teaser.seekable;
+  if (ranges.length && ranges.end(ranges.length - 1) >= teaser.duration - 0.1) return;
+  if (await serverSupportsRanges(filmFile)) return;
+
+  // End the native metadata request before fetching the same file for seeking.
+  // Otherwise Firefox can attach the fetch to a suspended media-cache entry.
+  teaser.removeAttribute("src");
+  teaser.load();
+  teaser.src = await playableUrl(filmFile, undefined, "reload");
+  await loadFilmMetadata(true);
+}
+async function playFilm(time) {
+  const version = ++cueVersion;
+  filmStatus.hidden = false;
+  filmStatus.textContent = "Loading film…";
+  try {
+    firstFilmLoad ??= prepareFilm();
+    await firstFilmLoad;
+    if (version !== cueVersion) return;
+    if (time != null) teaser.currentTime = time;
+    await teaser.play();
+    if (version === cueVersion) filmStatus.hidden = true;
+  } catch (error) {
+    if (version !== cueVersion || error.name === "AbortError") return;
+    firstFilmLoad = null;
+    filmStatus.textContent = "Playback paused. Press play to retry.";
+  }
+}
+
+document.querySelector(".chapters").hidden = false;
+const posterPlay = document.querySelector(".film-poster-hit");
+teaser.controls = false;
+posterPlay.hidden = false;
+posterPlay.addEventListener("click", () => playFilm(null));
+document.querySelector(".hero-film-link").addEventListener("click", event => {
+  if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  document.getElementById("teaser").scrollIntoView({block: "start", behavior: "instant"});
+  playFilm(null);
+});
+chapterButtons.forEach(button => button.addEventListener("click", () => {
+  const bounds = teaser.getBoundingClientRect();
+  if (bounds.bottom < Math.min(innerHeight, bounds.height) * 0.3) {
+    teaser.scrollIntoView({block:"center", behavior:"instant"});
+  }
+  playFilm(Number(button.dataset.time));
+}));
+teaser.addEventListener("playing", () => {
+  teaser.controls = true;
+  if (document.activeElement === posterPlay) teaser.focus({preventScroll: true});
+  posterPlay.hidden = true;
+  filmStatus.hidden = true;
+});
+teaser.addEventListener("error", () => {
+  if (!teaser.hasAttribute("src")) return;
+  firstFilmLoad = null;
+  filmStatus.hidden = false;
+  posterPlay.hidden = false;
+  filmStatus.textContent = "Video unavailable. Press play to retry.";
+});
+teaser.addEventListener("timeupdate", () => {
+  const active = chapterButtons.filter(button => Number(button.dataset.time) <= teaser.currentTime).pop();
+  for (const button of chapterButtons) {
+    if (button === active) button.setAttribute("aria-current", "true");
+    else button.removeAttribute("aria-current");
+  }
+});
+new IntersectionObserver(([entry]) => {
+  if (entry.intersectionRatio < 0.2 && document.pictureInPictureElement !== teaser && !document.fullscreenElement) {
+    cueVersion++;
+    teaser.pause();
+    filmStatus.hidden = true;
+  }
+}, {threshold:[0, 0.2]}).observe(teaser);
+
+// A figure can be one composite film or several clips sharing a reference clock.
+class FigurePlayback {
+  constructor(controls, label) {
+    this.label = label;
+    this.button = controls.querySelector("button");
+    this.status = controls.querySelector('[role="status"]');
+    this.intent = !reducedMotion.matches && !navigator.connection?.saveData;
+    this.videos = [];
+    this.observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.target !== this.target) continue;
+        this.visible = entry.isIntersecting && entry.intersectionRatio >= 0.15;
+        this.update();
+      }
+    }, {threshold: [0, 0.15]});
+    this.button.addEventListener("click", () => {
+      if (this.failed) this.select(this.target, this.videos, this.entryTime);
+      this.status.textContent = "";
+      this.intent = !this.intent;
+      this.update();
+    });
+    reducedMotion.addEventListener("change", () => {
+      this.intent = !reducedMotion.matches && !navigator.connection?.saveData;
+      this.update();
+    });
+    for (const event of ["play", "pause"]) teaser.addEventListener(event, () => this.update());
+    document.addEventListener("visibilitychange", () => this.update());
+    controls.hidden = false;
+    this.renderButton();
+  }
+
+  renderButton() {
+    const action = this.intent ? "Pause" : "Play";
+    this.button.querySelector("span").textContent = action;
+    this.button.querySelector("use").setAttribute("href", this.intent ? "#i-pause" : "#i-play");
+    this.button.setAttribute("aria-label", action + " " + this.label);
+  }
+
+  select(target, videos, entryTime = 0) {
+    this.observer.disconnect();
+    this.request?.abort();
+    for (const video of this.videos) {
+      const url = video.getAttribute("src");
+      if (!url) continue;
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      releaseUrl(url);
+    }
+    this.target = target;
+    this.videos = videos;
+    this.entryTime = entryTime;
+    for (const video of videos) {
+      if (video.dataset.poster && !video.hasAttribute("poster")) video.poster = video.dataset.poster;
+    }
+    this.request = null;
+    this.sourcesReady = false;
+    this.visible = false;
+    this.failed = false;
+    this.playing = false;
+    this.status.textContent = "";
+    this.observer.observe(target);
+    this.renderButton();
+  }
+
+  async load() {
+    this.request = new AbortController();
+    const {signal} = this.request;
+    const group = this.videos;
+    const fail = () => {
+      if (signal.aborted) return;
+      this.failed = true;
+      this.intent = false;
+      this.status.textContent = "Video unavailable. Press Play to retry.";
+      this.update();
+    };
+    for (const video of group) {
+      video.addEventListener("loadedmetadata", () => {
+        if (this.entryTime) video.currentTime = Math.min(this.entryTime, video.duration);
+      }, {once: true, signal});
+      video.addEventListener("error", fail, {signal});
+    }
+    if (group.length > 1) group[0].addEventListener("timeupdate", () => this.align(), {signal});
+    await Promise.all(group.map(async video => {
+      const url = group.length === 1 ? video.dataset.src : await playableUrl(video.dataset.src, signal);
+      if (signal.aborted) { releaseUrl(url); return; }
+      video.muted = true;
+      video.loop = true;
+      video.preload = "auto";
+      video.src = url;
+      video.load();
+    }));
+    if (signal.aborted) return;
+    this.sourcesReady = true;
+    this.update();
+  }
+
+  align() {
+    const [reference, ...outputs] = this.videos;
+    if (!this.playing || reference.seeking || !Number.isFinite(reference.duration)) return;
+    for (const video of outputs) {
+      const gap = Math.abs(reference.currentTime - video.currentTime);
+      const drift = Math.min(gap, Math.abs(reference.duration - gap));
+      if (drift > 0.075 && !video.seeking) video.currentTime = reference.currentTime;
+    }
+  }
+
+  update() {
+    this.renderButton();
+    if (!this.intent || !this.visible || this.failed || document.hidden || !teaser.paused) {
+      this.playing = false;
+      this.videos.forEach(video => video.pause());
+      return;
+    }
+    if (!this.request) { this.load(); return; }
+    // play() itself waits for media readiness. Some browsers defer decoding until it is called.
+    if (this.playing || !this.sourcesReady) return;
+    this.playing = true;
+    const {signal} = this.request;
+    Promise.all(this.videos.map(video => video.play())).catch(error => {
+      if (signal.aborted || error.name === "AbortError") return;
+      this.intent = false;
+      this.status.textContent = "Press Play to resume.";
+      this.update();
+    });
+  }
+}
+
+const examples = document.getElementById("examples");
+const examplePlayer = new FigurePlayback(examples.querySelector(".playback-controls"), "motion comparison");
+const exampleCards = new CaseCards(examples, index => {
+  const scene = exampleCards.panels[index].querySelector(".scene-comparison");
+  examplePlayer.select(scene, [...scene.querySelectorAll("video")], Number(scene.dataset.entryFrame) / 24);
+});
+examples.classList.add("examples-ready");
+exampleCards.followLocation();
+
+const navLinks = [...document.querySelectorAll(".site-header a[href^='#']")].filter(link => link.hash !== "#top");
+const navObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    const link = navLinks.find(item => item.hash === "#" + entry.target.id);
+    if (entry.isIntersecting) {
+      navLinks.forEach(item => item.removeAttribute("aria-current"));
+      link.setAttribute("aria-current", "location");
+    } else link.removeAttribute("aria-current");
+  }
+}, {rootMargin: "-12% 0px -59% 0px"});
+for (const link of navLinks) {
+  const target = document.getElementById(link.hash.slice(1));
+  if (target) navObserver.observe(target);
+}
+
+const header = document.querySelector(".site-header");
+const menu = header.querySelector(".nav-toggle");
+const compactNav = matchMedia("(max-width: 650px)");
+header.classList.add("nav-ready");
+function updateMenu() {
+  menu.hidden = !compactNav.matches;
+  menu.setAttribute("aria-expanded", "false");
+}
+updateMenu();
+compactNav.addEventListener("change", updateMenu);
+menu.addEventListener("click", () => {
+  menu.setAttribute("aria-expanded", String(menu.getAttribute("aria-expanded") !== "true"));
+});
+document.addEventListener("click", event => {
+  if (!header.contains(event.target) || event.target.closest("a")) menu.setAttribute("aria-expanded", "false");
+});
+header.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.getAttribute("aria-expanded") === "true") {
+    menu.setAttribute("aria-expanded", "false");
+    menu.focus();
+  }
+});
+new IntersectionObserver(([entry]) => {
+  header.classList.toggle("over-wall", entry.isIntersecting);
+}, {rootMargin: "-60px 0px 0px"}).observe(document.querySelector(".masthead"));
