@@ -26,7 +26,7 @@
   <link rel="preload" as="image" href="assets/posters/mobile/video-055.webp" media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/posters/mobile/video-058.webp" media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=14">
+  <link rel="stylesheet" href="assets/site.css?v=15">
   <link rel="stylesheet" href="assets/benchmark.css?v=10">
   <script defer src="assets/case-cards.js?v=10"></script>
   <script defer src="assets/media-url.js?v=1"></script>
@@ -296,13 +296,23 @@
       <div class="hero-actions"><a class="button" href="#examples">Explore edits <span aria-hidden="true">↓</span></a><a class="hero-film-link" href="#teaser">Watch teaser</a></div>
       </div>
     </section>
-    <div class="credits wrap">
+    <div class="credits wrap" id="authors">
       <div class="credit-label micro">Authors</div>
       <div class="credit-body">
         <ul class="authors" aria-label="Authors in paper order">
           <li>Luchao Qi<sup>1,2,*</sup></li><li>Ishan Rajendrakumar Dave<sup>2</sup></li><li>Jui-Hsien Wang<sup>2</sup></li><li>Jiaye Wu<sup>3</sup></li><li>Jun Myeong Choi<sup>1</sup></li><li>Rushikesh Zawar<sup>2</sup></li><li>Roni Sengupta<sup>1</sup></li><li>Xue Bai<sup>2</sup></li>
         </ul>
-        <div class="institutions"><span><sup>1</sup> UNC Chapel Hill</span><span><sup>2</sup> Adobe</span><span><sup>3</sup> University of Maryland</span><span class="credit-note">* Work done during an internship at Adobe</span></div>
+        <div class="affiliation-line">
+          <ol class="institutions" role="list" aria-label="Author affiliations">
+            <li><sup>1</sup><img src="assets/affiliations/unc.svg" width="129" height="40" loading="lazy" alt="UNC Chapel Hill"></li>
+            <li><sup>2</sup><img class="affiliation-adobe" src="assets/affiliations/adobe.webp" width="73" height="19" loading="lazy" alt="Adobe"></li>
+            <li><sup>3</sup><picture>
+              <source media="(max-width: 480px)" srcset="assets/affiliations/maryland-stacked.webp" width="90" height="41">
+              <img src="assets/affiliations/maryland.webp" width="154" height="26" loading="lazy" alt="University of Maryland">
+            </picture></li>
+          </ol>
+          <p class="credit-note">* Work done during an internship at Adobe</p>
+        </div>
       </div>
     </div>
     <section class="wrap overview" id="overview" aria-labelledby="overview-title">
