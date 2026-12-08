@@ -63,7 +63,7 @@
 /* Keep the paging controls in place when switching to a shorter comparison. */
 .reel-intro[hidden] { display: block !important; visibility: hidden; pointer-events: none; }
 .reel-slide:not(.reel-intro) { display: flex; flex-direction: column; }
-.reel-slide > .reel-context { flex: 1; }
+.reel-slide > :is(.reel-context, .reel-inputs) { flex: 1; }
 .reel-key { color: #cfbdf9; font: 600 11px/1.4 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
 .reel-inputs, .reel-context { display: grid; align-items: center; gap: 12px; padding: 12px 16px; }
 .reel-inputs { grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); }
