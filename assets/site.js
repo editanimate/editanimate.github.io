@@ -9,7 +9,8 @@ const filmFile = teaser.getAttribute("src");
 const filmStatus = document.querySelector("#film-status");
 const chapterButtons = [...document.querySelectorAll(".chapters button")];
 let firstFilmLoad;
-let cueVersion = 0;
+let filmCue;
+let pendingFilmPause;
 
 async function loadFilmMetadata(newSource = false) {
   if (!newSource && !teaser.error && teaser.readyState >= HTMLMediaElement.HAVE_METADATA) return;
@@ -43,19 +44,49 @@ async function prepareFilm() {
   teaser.src = await playableUrl(filmFile, undefined, "reload");
   await loadFilmMetadata(true);
 }
+function waitForFilmEvent(type, signal) {
+  return new Promise((resolve, reject) => {
+    function finish(event) {
+      if (event.type === "seeked" && teaser.seeking) return;
+      teaser.removeEventListener(type, finish);
+      teaser.removeEventListener("error", finish);
+      signal?.removeEventListener("abort", finish);
+      if (event.type === "error") reject(teaser.error);
+      else resolve();
+    }
+    teaser.addEventListener(type, finish);
+    teaser.addEventListener("error", finish);
+    signal?.addEventListener("abort", finish);
+  });
+}
 async function playFilm(time) {
-  const version = ++cueVersion;
+  filmCue?.abort();
+  filmCue = new AbortController();
+  const {signal} = filmCue;
   filmStatus.hidden = false;
   filmStatus.textContent = "Loading film…";
   try {
+    if (time != null && !teaser.paused) {
+      // Even a newer chapter click must wait for this native pause to finish.
+      pendingFilmPause ??= waitForFilmEvent("pause").finally(() => { pendingFilmPause = null; });
+      teaser.pause();
+    }
+    if (pendingFilmPause) {
+      await pendingFilmPause;
+      if (signal.aborted) return;
+    }
     firstFilmLoad ??= prepareFilm();
     await firstFilmLoad;
-    if (version !== cueVersion) return;
-    if (time != null) teaser.currentTime = time;
+    if (signal.aborted) return;
+    if (time != null && teaser.currentTime !== time) teaser.currentTime = time;
+    if (teaser.seeking) {
+      await waitForFilmEvent("seeked", signal);
+      if (signal.aborted) return;
+    }
     await teaser.play();
-    if (version === cueVersion) filmStatus.hidden = true;
+    if (!signal.aborted) filmStatus.hidden = true;
   } catch (error) {
-    if (version !== cueVersion || error.name === "AbortError") return;
+    if (signal.aborted || error?.name === "AbortError") return;
     firstFilmLoad = null;
     filmStatus.textContent = "Playback paused. Press play to retry.";
   }
@@ -100,7 +131,7 @@ teaser.addEventListener("timeupdate", () => {
 });
 new IntersectionObserver(([entry]) => {
   if (entry.intersectionRatio < 0.2 && document.pictureInPictureElement !== teaser && !document.fullscreenElement) {
-    cueVersion++;
+    filmCue?.abort();
     teaser.pause();
     filmStatus.hidden = true;
   }
