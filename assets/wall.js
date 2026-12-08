@@ -12,11 +12,12 @@
     index = (next + slides.length) % slides.length;
     const slide = slides[index];
     slide.hidden = false;
-    title.textContent = slide.dataset.title;
+    if (title.textContent !== slide.dataset.title) title.textContent = slide.dataset.title;
     position.textContent = (index + 1) + " / " + slides.length;
     position.setAttribute("aria-label", "Comparison " + (index + 1) + " of " + slides.length);
-    const video = slide.querySelector("video");
-    player.select(video, [video]);
+    const videos = [...slide.querySelectorAll("video")];
+    const entryTime = Number(slide.dataset.entryFrame || 0) / 24;
+    player.select(slide, videos, entryTime);
   }
   for (const button of paging.querySelectorAll("button")) {
     button.addEventListener("click", () => show(index + Number(button.dataset.step)));

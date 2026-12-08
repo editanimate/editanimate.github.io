@@ -30,10 +30,10 @@
   <link rel="stylesheet" href="assets/benchmark.css?v=10">
   <script defer src="assets/case-cards.js?v=10"></script>
   <script defer src="assets/media-url.js?v=1"></script>
-  <script defer src="assets/site.js?v=16"></script>
+  <script defer src="assets/site.js?v=17"></script>
   <script defer src="assets/findings.js?v=10"></script>
-  <link rel="stylesheet" href="assets/wall.css?v=9">
-  <script defer src="assets/wall.js?v=10"></script>
+  <link rel="stylesheet" href="assets/wall.css?v=10">
+  <script defer src="assets/wall.js?v=11"></script>
   <link rel="stylesheet" href="assets/method.css?v=10">
   <script defer src="assets/method.js?v=10"></script>
   <link rel="stylesheet" href="assets/applications.css?v=9">
@@ -72,64 +72,142 @@
       <div class="hero-copy">
         <h1 id="project-title">Edit<span>Animate</span></h1>
         <p class="paper-title">Beyond Motion Copying: <span class="keep">Instruction-Guided</span> Character Animation via Instruction Contrast</p>
-        <p class="lede">Use a reference video to animate a character photo, then edit one part of the motion with text.</p>
+        <p class="lede">Animate a character photo from a reference video. Use text to change part of the motion.</p>
       </div>
-      <figure class="motion-reel" aria-label="Motion comparisons">
-        <figcaption class="reel-caption"><span class="reel-key">Instruction</span>
-          <span id="reel-title" aria-live="polite">Keep your hands resting on your hips the entire time</span>
-        </figcaption>
+      <figure class="motion-reel" aria-label="Character animation from a photo and a motion reference">
+        <figcaption class="sr-only" id="reel-title" aria-live="polite">Bridge balance. One photo and one reference video, two generated motions.</figcaption>
         <div class="reel-stage">
-          <div class="reel-slide" data-title="Keep your hands resting on your hips the entire time">
-            <div class="reel-labels"><span>Copy motion</span><span>Edited motion</span></div>
-            <div class="clip-preview">
-              <video data-src="assets/reel/balance.mp4" width="1248" height="360" muted playsinline loop preload="none" aria-hidden="true" aria-label="Both panels show the same character on a bridge swinging his leg. In the copy his arm extends for balance. In the edit his hands stay on his hips."></video>
-              <img src="assets/reel/balance.webp" width="1248" height="360" fetchpriority="high" decoding="async" alt="Both panels show the same character on a bridge swinging his leg. In the copy his arm extends for balance. In the edit his hands stay on his hips.">
+          <div class="reel-slide reel-intro" data-title="Bridge balance. One photo and one reference video, two generated motions." data-entry-frame="72">
+            <div class="reel-inputs">
+              <figure class="reel-input">
+                <figcaption>Character photo</figcaption>
+                <img src="assets/posters/mobile/bridge-input.webp" width="352" height="203" alt="A man in yellow standing on a bridge railing.">
+              </figure>
+              <span class="reel-join" aria-hidden="true">+</span>
+              <figure class="reel-input">
+                <figcaption>Reference video</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-056.mp4" data-compact-src="assets/examples/mobile/video-056.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="A performer in gray extends an arm for balance as he swings a leg against the open sky."></video>
+                  <img src="assets/posters/mobile/video-056.webp" width="352" height="203" alt="The reference performer in gray extends one arm while balancing.">
+                </div>
+              </figure>
+            </div>
+            <div class="reel-results">
+              <figure class="reel-output">
+                <figcaption><span class="reel-key">Generated copy</span><q>perform the motion shown in the reference</q></figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-055.mp4" data-compact-src="assets/examples/mobile/video-055.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The man in yellow copies the leg swing and stretches an arm out for balance."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-055.webp">
+                    <img src="assets/posters/video-055.webp" width="624" height="360" fetchpriority="high" decoding="async" alt="The man in yellow copies the leg swing and stretches an arm out for balance.">
+                  </picture>
+                </div>
+              </figure>
+              <figure class="reel-output">
+                <figcaption><span class="reel-key">Generated edit</span><q>keep your hands resting on your hips the entire time</q></figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-058.mp4" data-compact-src="assets/examples/mobile/video-058.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The same man swings his leg with both hands resting on his hips."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-058.webp">
+                    <img src="assets/posters/video-058.webp" width="624" height="360" fetchpriority="high" decoding="async" alt="The same man swings his leg with both hands resting on his hips.">
+                  </picture>
+                </div>
+              </figure>
             </div>
           </div>
           <div class="reel-slide" hidden data-title="Copy the leg sweep">
-            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <div class="reel-context">
+              <figure class="reel-input">
+                <figcaption>Character image</figcaption>
+                <img src="assets/reel/floorwork-input.webp" width="352" height="203" loading="lazy" decoding="async" alt="Dancer in dark clothes in a gym.">
+              </figure>
+              <div class="reel-task"><span class="reel-key">Instruction</span><p>Copy the leg sweep</p></div>
+            </div>
+            <div class="reel-labels"><span>Reference video</span><span>Generated motion</span></div>
             <div class="clip-preview">
               <video data-src="assets/reel/floorwork.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="Both dancers plant a hand and sweep their legs, outdoors in the reference and in a gym in the output."></video>
               <img src="assets/reel/floorwork.webp" width="1040" height="300" loading="lazy" decoding="async" alt="Both dancers plant a hand and sweep their legs, outdoors in the reference and in a gym in the output.">
             </div>
           </div>
           <div class="reel-slide" hidden data-title="Copy the goat’s jump">
-            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <div class="reel-context">
+              <figure class="reel-input">
+                <figcaption>Character image</figcaption>
+                <img src="assets/applications/goat-image.webp" width="347" height="200" loading="lazy" decoding="async" alt="Folded-paper goat perched on a rock.">
+              </figure>
+              <div class="reel-task"><span class="reel-key">Instruction</span><p>Copy the goat’s jump</p></div>
+            </div>
+            <div class="reel-labels"><span>Reference video</span><span>Generated motion</span></div>
             <div class="clip-preview">
               <video data-src="assets/reel/origami.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="A filmed goat and a folded-paper goat jump from a rock."></video>
               <img src="assets/reel/origami.webp" width="1040" height="300" loading="lazy" decoding="async" alt="A filmed goat and a folded-paper goat jump from a rock.">
             </div>
           </div>
           <div class="reel-slide" hidden data-title="Move the person on the left">
-            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <div class="reel-context">
+              <figure class="reel-input">
+                <figcaption>Character image</figcaption>
+                <img src="assets/applications/ensemble-image.webp" width="346" height="190" loading="lazy" decoding="async" alt="Two people standing side by side.">
+              </figure>
+              <div class="reel-task"><span class="reel-key">Instruction</span><p>Move the person on the left</p></div>
+            </div>
+            <div class="reel-labels"><span>Reference video</span><span>Generated motion</span></div>
             <div class="clip-preview">
               <video data-src="assets/reel/left-performer.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="A solo dancer lunges. The person on the left follows while their partner stands still."></video>
               <img src="assets/reel/left-performer.webp" width="1040" height="300" loading="lazy" decoding="async" alt="A solo dancer lunges. The person on the left follows while their partner stands still.">
             </div>
           </div>
           <div class="reel-slide" hidden data-title="Keep hands at chin level all the time.">
-            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <div class="reel-context">
+              <figure class="reel-input">
+                <figcaption>Character image</figcaption>
+                <img src="assets/posters/mobile/karate-input.webp" width="352" height="203" loading="lazy" decoding="async" alt="Martial artist wearing a black uniform.">
+              </figure>
+              <div class="reel-task"><span class="reel-key">Instruction</span><p>Keep hands at chin level all the time.</p></div>
+            </div>
+            <div class="reel-labels"><span>Reference video</span><span>Generated motion</span></div>
             <div class="clip-preview">
               <video data-src="assets/reel/karate.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="A street dancer lowers a hand during a dip. A martial artist follows the footwork with both hands raised beside the face."></video>
               <img src="assets/reel/karate.webp" width="1040" height="300" loading="lazy" decoding="async" alt="A street dancer lowers a hand during a dip. A martial artist follows the footwork with both hands raised beside the face.">
             </div>
           </div>
           <div class="reel-slide" hidden data-title="Copy the dog’s leap">
-            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <div class="reel-context">
+              <figure class="reel-input">
+                <figcaption>Character image</figcaption>
+                <img src="assets/applications/triceratops-image.webp" width="347" height="200" loading="lazy" decoding="async" alt="Tin triceratops toy.">
+              </figure>
+              <div class="reel-task"><span class="reel-key">Instruction</span><p>Copy the dog’s leap</p></div>
+            </div>
+            <div class="reel-labels"><span>Reference video</span><span>Generated motion</span></div>
             <div class="clip-preview">
               <video data-src="assets/reel/toy.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="A dog leaps for a disc and a tin triceratops makes the jump."></video>
               <img src="assets/reel/toy.webp" width="1040" height="300" loading="lazy" decoding="async" alt="A dog leaps for a disc and a tin triceratops makes the jump.">
             </div>
           </div>
           <div class="reel-slide" hidden data-title="Squat lower">
-            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <div class="reel-context">
+              <figure class="reel-input">
+                <figcaption>Character image</figcaption>
+                <img src="assets/posters/mobile/squat-input.webp" width="352" height="203" loading="lazy" decoding="async" alt="Person standing on a forest road.">
+              </figure>
+              <div class="reel-task"><span class="reel-key">Instruction</span><p>Squat lower</p></div>
+            </div>
+            <div class="reel-labels"><span>Reference video</span><span>Generated motion</span></div>
             <div class="clip-preview">
               <video data-src="assets/reel/squat.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="The character on a road squats lower than the reference performer."></video>
               <img src="assets/reel/squat.webp" width="1040" height="300" loading="lazy" decoding="async" alt="The character on a road squats lower than the reference performer.">
             </div>
           </div>
           <div class="reel-slide" hidden data-title="Copy the dance">
-            <div class="reel-labels"><span>Reference motion</span><span>EditAnimate output</span></div>
+            <div class="reel-context">
+              <figure class="reel-input">
+                <figcaption>Character image</figcaption>
+                <img src="assets/applications/raccoon-image.webp" width="347" height="200" loading="lazy" decoding="async" alt="Illustrated raccoon.">
+              </figure>
+              <div class="reel-task"><span class="reel-key">Instruction</span><p>Copy the dance</p></div>
+            </div>
+            <div class="reel-labels"><span>Reference video</span><span>Generated motion</span></div>
             <div class="clip-preview">
               <video data-src="assets/reel/raccoon.mp4" width="1040" height="300" muted playsinline loop preload="none" aria-hidden="true" aria-label="An illustrated raccoon lifts its arm and turns with the filmed dancer."></video>
               <img src="assets/reel/raccoon.webp" width="1040" height="300" loading="lazy" decoding="async" alt="An illustrated raccoon lifts its arm and turns with the filmed dancer.">
@@ -141,7 +219,7 @@
             <button type="button" class="motion-toggle"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
             <span class="play-status" role="status"></span>
           </div>
-          <noscript><a href="assets/reel/balance.mp4">Play comparison</a></noscript>
+          <noscript><a href="supplement/media/video-056.mp4">Play reference</a> · <a href="assets/reel/balance.mp4">Play both outputs</a></noscript>
           <div class="reel-paging" hidden>
             <button type="button" data-step="-1" aria-label="Previous comparison"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             <span id="reel-position" aria-label="Comparison 1 of 8">1 / 8</span>

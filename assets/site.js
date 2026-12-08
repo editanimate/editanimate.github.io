@@ -229,7 +229,7 @@ class FigurePlayback {
     this.releaseVideos();
     this.target = target;
     this.videos = videos;
-    this.outputPreviews = [...target.querySelectorAll(".scene-copy img, .scene-edit img")];
+    this.previews = [...target.querySelectorAll(".scene-copy img, .scene-edit img, .reel-slide img")];
     this.entryTime = entryTime;
     this.visible = false;
     this.failed = false;
@@ -243,7 +243,7 @@ class FigurePlayback {
     const {signal} = this.request;
     const group = this.videos;
     // Give the visible comparison its still frames before its videos share the connection.
-    await Promise.all(this.outputPreviews.map(image => {
+    await Promise.all(this.previews.map(image => {
       image.fetchPriority = "high";
       image.loading = "eager";
       return image.decode().catch(() => {});
