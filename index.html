@@ -23,15 +23,17 @@
   <meta property="og:image:alt" content="EditAnimate compares the same character swinging a leg with arms extended and with hands at the hips.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/posters/mobile/video-055.webp" media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/posters/mobile/video-058.webp" media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" fetchpriority="high">
   <link rel="preload" href="assets/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=13">
+  <link rel="stylesheet" href="assets/site.css?v=14">
   <link rel="stylesheet" href="assets/benchmark.css?v=10">
   <script defer src="assets/case-cards.js?v=10"></script>
   <script defer src="assets/media-url.js?v=1"></script>
-  <script defer src="assets/site.js?v=15"></script>
+  <script defer src="assets/site.js?v=16"></script>
   <script defer src="assets/findings.js?v=10"></script>
   <link rel="stylesheet" href="assets/wall.css?v=9">
-  <script defer src="assets/wall.js?v=9"></script>
+  <script defer src="assets/wall.js?v=10"></script>
   <link rel="stylesheet" href="assets/method.css?v=10">
   <script defer src="assets/method.js?v=10"></script>
   <link rel="stylesheet" href="assets/applications.css?v=9">
@@ -188,7 +190,7 @@
     <section class="wrap story-section examples" id="examples" aria-labelledby="experiment-heading">
       <p class="kicker">Motion editing</p>
       <h2 id="experiment-heading">Change one part of <em>the motion.</em></h2>
-      <p class="section-lede">Each example starts with a character photo and a reference video. See how a few words change the character’s gait, posture or hand position.</p>
+      <p class="section-lede">Each edit starts with a character photo, a reference video and an instruction.</p>
       <div class="motion-examples">
         <div class="example-cards" role="tablist" aria-label="Motion edit examples" hidden>
           <button id="pick-bridge" type="button" role="tab" aria-controls="bridge-example">
@@ -212,163 +214,238 @@
         </div>
         <div class="examples-stage">
           <div class="motion-case" id="bridge-example" aria-labelledby="bridge-instruction">
-            <header class="case-heading"><h3 id="bridge-instruction">“Keep your hands resting on your hips the entire time”</h3><p>The reference performer extends an arm for balance. The character in yellow still swings his leg out when his hands move to his hips.</p></header>
+            <header class="case-heading"><h3 id="bridge-instruction">“Keep your hands resting on your hips the entire time”</h3></header>
             <div class="scene-comparison" data-entry-frame="72">
-              <div class="scene-group"><span>Inputs</span></div>
               <div class="scene-group scene-outputs"><span>EditAnimate outputs</span></div>
-                <figure class="scene-photo"><figcaption>Character photo</figcaption>
-                  <img src="assets/examples/bridge-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="Man in yellow standing on a bridge railing"></figure>
-                <figure class="scene-ref"><figcaption>Reference video</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-056.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The reference performer extends an arm for balance while swinging a leg out."></video>
-                    <img src="assets/posters/video-056.webp" width="832" height="480" loading="lazy" decoding="async" alt="The reference performer extends an arm for balance while swinging a leg out.">
-                  </div>
-                </figure>
-                <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-055.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Copy. The man in yellow swings a leg out and extends his arm for balance."></video>
+              <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-055.mp4" data-compact-src="assets/examples/mobile/video-055.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Copy. The man in yellow swings a leg out and extends his arm for balance."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-055.webp">
                     <img src="assets/posters/video-055.webp" width="832" height="480" loading="lazy" decoding="async" alt="Copy. The man in yellow swings a leg out and extends his arm for balance.">
-                  </div>
-                </figure>
-                <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-058.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Edit. The man in yellow swings his leg out with his hands resting on his hips."></video>
+                  </picture>
+                </div>
+              </figure>
+              <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-058.mp4" data-compact-src="assets/examples/mobile/video-058.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Edit. The man in yellow swings his leg out with his hands resting on his hips."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-058.webp">
                     <img src="assets/posters/video-058.webp" width="832" height="480" loading="lazy" decoding="async" alt="Edit. The man in yellow swings his leg out with his hands resting on his hips.">
-                  </div>
-                </figure>
+                  </picture>
+                </div>
+              </figure>
+              <div class="scene-group"><span>Inputs</span></div>
+              <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                <picture>
+                  <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/bridge-input.webp">
+                  <img src="assets/examples/bridge-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="Man in yellow standing on a bridge railing">
+                </picture></figure>
+              <figure class="scene-ref"><figcaption>Reference video</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-056.mp4" data-compact-src="assets/examples/mobile/video-056.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The reference performer extends an arm for balance while swinging a leg out."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-056.webp">
+                    <img src="assets/posters/video-056.webp" width="832" height="480" loading="lazy" decoding="async" alt="The reference performer extends an arm for balance while swinging a leg out.">
+                  </picture>
+                </div>
+              </figure>
             </div>
+            <p class="case-note">The reference performer extends an arm for balance. The character in yellow still swings his leg out when his hands move to his hips.</p>
           <noscript><p class="static-links">Open clips · <a href="supplement/media/video-056.mp4">Reference video</a> · <a href="supplement/media/video-055.mp4">Copy the reference</a> · <a href="supplement/media/video-058.mp4">Follow the instruction</a></p></noscript>
           </div>
           <div class="motion-case" id="pace-example" aria-labelledby="pace-instruction">
-            <header class="case-heading"><h3 id="pace-instruction">“Do it faster and walk farther”</h3><p>The reference walker heads toward the water. On the road, the faster walker takes more steps and travels farther toward the horizon.</p></header>
+            <header class="case-heading"><h3 id="pace-instruction">“Do it faster and walk farther”</h3></header>
             <div class="scene-comparison" data-entry-frame="70">
-              <div class="scene-group"><span>Inputs</span></div>
               <div class="scene-group scene-outputs"><span>EditAnimate outputs</span></div>
-                <figure class="scene-photo"><figcaption>Character photo</figcaption>
-                  <img src="assets/examples/pace-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A person in black on an open road leading toward the mountains"></figure>
-                <figure class="scene-ref"><figcaption>Reference video</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-078.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A person walks away from the camera toward the shoreline."></video>
-                    <img src="assets/posters/video-078.webp" width="832" height="480" loading="lazy" decoding="async" alt="A person walks away from the camera toward the shoreline.">
-                  </div>
-                </figure>
-                <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-077.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A person walks down the road at the pace of the beach reference."></video>
+              <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-077.mp4" data-compact-src="assets/examples/mobile/video-077.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A person walks down the road at the pace of the beach reference."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-077.webp">
                     <img src="assets/posters/video-077.webp" width="832" height="480" loading="lazy" decoding="async" alt="A person walks down the road at the pace of the beach reference.">
-                  </div>
-                </figure>
-                <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-079.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The person steps faster and is farther down the road by the end of the clip."></video>
+                  </picture>
+                </div>
+              </figure>
+              <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-079.mp4" data-compact-src="assets/examples/mobile/video-079.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The person steps faster and is farther down the road by the end of the clip."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-079.webp">
                     <img src="assets/posters/video-079.webp" width="832" height="480" loading="lazy" decoding="async" alt="The person steps faster and is farther down the road by the end of the clip.">
-                  </div>
-                </figure>
+                  </picture>
+                </div>
+              </figure>
+              <div class="scene-group"><span>Inputs</span></div>
+              <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                <picture>
+                  <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/pace-input.webp">
+                  <img src="assets/examples/pace-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A person in black on an open road leading toward the mountains">
+                </picture></figure>
+              <figure class="scene-ref"><figcaption>Reference video</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-078.mp4" data-compact-src="assets/examples/mobile/video-078.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A person walks away from the camera toward the shoreline."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-078.webp">
+                    <img src="assets/posters/video-078.webp" width="832" height="480" loading="lazy" decoding="async" alt="A person walks away from the camera toward the shoreline.">
+                  </picture>
+                </div>
+              </figure>
             </div>
+            <p class="case-note">The reference walker heads toward the water. On the road, the faster walker takes more steps and travels farther toward the horizon.</p>
           <noscript><p class="static-links">Open clips · <a href="supplement/media/video-078.mp4">Reference video</a> · <a href="supplement/media/video-077.mp4">Copy the reference</a> · <a href="supplement/media/video-079.mp4">Follow the instruction</a></p></noscript>
           </div>
           <div class="motion-case" id="jacks-example" aria-labelledby="jacks-instruction">
-            <header class="case-heading"><h3 id="jacks-instruction">Two hand positions for a jumping jack</h3><p>The legs keep opening and closing in both edits. In the first, the hands rise near the temples. In the second, they settle on the hips.</p></header>
+            <header class="case-heading"><h3 id="jacks-instruction">Two hand positions for a jumping jack</h3></header>
             <div class="scene-comparison" data-entry-frame="54">
-              <div class="scene-group"><span>Inputs</span></div>
               <div class="scene-group scene-outputs"><span>EditAnimate outputs</span></div>
-                <figure class="scene-photo"><figcaption>Character photo</figcaption>
-                  <img src="assets/examples/jacks-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman standing beside the curtains in a bright room"></figure>
-                <figure class="scene-ref"><figcaption>Reference video</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="assets/examples/jacks-reference.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A woman outdoors performs jumping jacks, raising both arms overhead."></video>
-                    <img src="assets/posters/jacks-reference.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman outdoors performs jumping jacks, raising both arms overhead.">
-                  </div>
-                </figure>
-                <figure class="scene-copy"><figcaption>Hands at chin level</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="assets/examples/jacks-chin.mp4" data-role="edit-chin" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Requested edit: hands at chin level. The hands often reach as high as the temples while she jumps."></video>
+              <figure class="scene-copy"><figcaption>Hands at chin level</figcaption>
+                <div class="clip-preview">
+                  <video data-src="assets/examples/jacks-chin.mp4" data-compact-src="assets/examples/mobile/jacks-chin.mp4" data-role="edit-chin" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Requested edit: hands at chin level. The hands often reach as high as the temples while she jumps."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/jacks-chin.webp">
                     <img src="assets/posters/jacks-chin.webp" width="832" height="474" loading="lazy" decoding="async" alt="Requested edit: hands at chin level. The hands often reach as high as the temples while she jumps.">
-                  </div>
-                </figure>
-                <figure class="scene-edit"><figcaption>Hands on hips</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="assets/examples/jacks-hips.mp4" data-role="edit-hips" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Requested edit: hands resting on hips. Both legs keep jumping out and back in."></video>
+                  </picture>
+                </div>
+              </figure>
+              <figure class="scene-edit"><figcaption>Hands on hips</figcaption>
+                <div class="clip-preview">
+                  <video data-src="assets/examples/jacks-hips.mp4" data-compact-src="assets/examples/mobile/jacks-hips.mp4" data-role="edit-hips" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Requested edit: hands resting on hips. Both legs keep jumping out and back in."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/jacks-hips.webp">
                     <img src="assets/posters/jacks-hips.webp" width="832" height="474" loading="lazy" decoding="async" alt="Requested edit: hands resting on hips. Both legs keep jumping out and back in.">
-                  </div>
-                </figure>
+                  </picture>
+                </div>
+              </figure>
+              <div class="scene-group"><span>Inputs</span></div>
+              <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                <picture>
+                  <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/jacks-input.webp">
+                  <img src="assets/examples/jacks-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman standing beside the curtains in a bright room">
+                </picture></figure>
+              <figure class="scene-ref"><figcaption>Reference video</figcaption>
+                <div class="clip-preview">
+                  <video data-src="assets/examples/jacks-reference.mp4" data-compact-src="assets/examples/mobile/jacks-reference.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A woman outdoors performs jumping jacks, raising both arms overhead."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/jacks-reference.webp">
+                    <img src="assets/posters/jacks-reference.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman outdoors performs jumping jacks, raising both arms overhead.">
+                  </picture>
+                </div>
+              </figure>
             </div>
+            <p class="case-note">The legs keep opening and closing in both edits. In the first, the hands rise near the temples. In the second, they settle on the hips.</p>
           <noscript><p class="static-links">Open clips · <a href="assets/examples/jacks-reference.mp4">Reference video</a> · <a href="assets/examples/jacks-chin.mp4">Hands at chin level</a> · <a href="assets/examples/jacks-hips.mp4">Hands on hips</a></p></noscript>
           </div>
           <div class="motion-case" id="karate-example" aria-labelledby="karate-instruction">
-            <header class="case-heading" id="loft-example"><h3 id="karate-instruction">“Keep hands at chin level all the time.”</h3><p>The martial artist follows the dancer’s knee lift and low step. As the dancer drops a hand toward the hip, the martial artist keeps both hands beside the face.</p></header>
+            <header class="case-heading" id="loft-example"><h3 id="karate-instruction">“Keep hands at chin level all the time.”</h3></header>
             <div class="scene-comparison single-edit" data-entry-frame="66">
-                <figure class="scene-photo"><figcaption>Character photo</figcaption>
-                  <img src="assets/examples/karate-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A barefoot martial artist in a black uniform stands in a sunlit studio with one fist extended."></figure>
-                <figure class="scene-ref"><figcaption>Dance reference</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-266.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A dancer hops, steps wide and dips in front of a brick wall, lowering a hand on the dip."></video>
+              <figure class="scene-ref"><figcaption>Dance reference</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-266.mp4" data-compact-src="assets/examples/mobile/video-266.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A dancer hops, steps wide and dips in front of a brick wall, lowering a hand on the dip."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-266.webp">
                     <img src="assets/posters/video-266.webp" width="832" height="480" loading="lazy" decoding="async" alt="A dancer hops, steps wide and dips in front of a brick wall, lowering a hand on the dip.">
-                  </div>
-                </figure>
-                <figure class="scene-edit"><figcaption>Edited motion</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-288.mp4" data-role="edit" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The martial artist follows the dancer’s steps with both hands raised beside the face."></video>
+                  </picture>
+                </div>
+              </figure>
+              <figure class="scene-edit"><figcaption>Edited motion</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-288.mp4" data-compact-src="assets/examples/mobile/video-288.mp4" data-role="edit" width="832" height="474" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The martial artist follows the dancer’s steps with both hands raised beside the face."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-288.webp">
                     <img src="assets/posters/video-288.webp" width="832" height="474" loading="lazy" decoding="async" alt="The martial artist follows the dancer’s steps with both hands raised beside the face.">
-                  </div>
-                </figure>
+                  </picture>
+                </div>
+              </figure>
+              <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                <picture>
+                  <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/karate-input.webp">
+                  <img src="assets/examples/karate-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A barefoot martial artist in a black uniform stands in a sunlit studio with one fist extended.">
+                </picture></figure>
             </div>
+            <p class="case-note">The martial artist follows the dancer’s knee lift and low step. As the dancer drops a hand toward the hip, the martial artist keeps both hands beside the face.</p>
           <noscript><p class="static-links">Open clips · <a href="supplement/media/video-266.mp4">Dance reference</a> · <a href="supplement/media/video-288.mp4">Edited motion</a></p></noscript>
           </div>
           <div class="motion-case" id="stride-example" aria-labelledby="stride-instruction">
-            <header class="case-heading"><h3 id="stride-instruction">“Walk longer steps”</h3><p>The hiker walks across a hillside. Look at the distance between the waterfront character’s feet as her front heel reaches the pavement.</p></header>
+            <header class="case-heading"><h3 id="stride-instruction">“Walk longer steps”</h3></header>
             <div class="scene-comparison" data-entry-frame="40">
-              <div class="scene-group"><span>Inputs</span></div>
               <div class="scene-group scene-outputs"><span>EditAnimate outputs</span></div>
-                <figure class="scene-photo"><figcaption>Character photo</figcaption>
-                  <img src="assets/examples/stride-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman wearing white trousers beside the water under a bridge"></figure>
-                <figure class="scene-ref"><figcaption>Reference video</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-067.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A hiker crosses a grassy hillside in profile."></video>
-                    <img src="assets/posters/video-067.webp" width="832" height="480" loading="lazy" decoding="async" alt="A hiker crosses a grassy hillside in profile.">
-                  </div>
-                </figure>
-                <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-066.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A woman walks beside the water, matching the reference gait."></video>
+              <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-066.mp4" data-compact-src="assets/examples/mobile/video-066.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A woman walks beside the water, matching the reference gait."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-066.webp">
                     <img src="assets/posters/video-066.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman walks beside the water, matching the reference gait.">
-                  </div>
-                </figure>
-                <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-068.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The woman takes longer steps, reaching farther forward with her front foot."></video>
+                  </picture>
+                </div>
+              </figure>
+              <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-068.mp4" data-compact-src="assets/examples/mobile/video-068.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="The woman takes longer steps, reaching farther forward with her front foot."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-068.webp">
                     <img src="assets/posters/video-068.webp" width="832" height="480" loading="lazy" decoding="async" alt="The woman takes longer steps, reaching farther forward with her front foot.">
-                  </div>
-                </figure>
+                  </picture>
+                </div>
+              </figure>
+              <div class="scene-group"><span>Inputs</span></div>
+              <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                <picture>
+                  <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/stride-input.webp">
+                  <img src="assets/examples/stride-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="A woman wearing white trousers beside the water under a bridge">
+                </picture></figure>
+              <figure class="scene-ref"><figcaption>Reference video</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-067.mp4" data-compact-src="assets/examples/mobile/video-067.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A hiker crosses a grassy hillside in profile."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-067.webp">
+                    <img src="assets/posters/video-067.webp" width="832" height="480" loading="lazy" decoding="async" alt="A hiker crosses a grassy hillside in profile.">
+                  </picture>
+                </div>
+              </figure>
             </div>
+            <p class="case-note">The hiker walks across a hillside. Look at the distance between the waterfront character’s feet as her front heel reaches the pavement.</p>
           <noscript><p class="static-links">Open clips · <a href="supplement/media/video-067.mp4">Reference video</a> · <a href="supplement/media/video-066.mp4">Copy the reference</a> · <a href="supplement/media/video-068.mp4">Follow the instruction</a></p></noscript>
           </div>
           <div class="motion-case" id="squat-example" aria-labelledby="squat-instruction">
-            <header class="case-heading"><h3 id="squat-instruction">“Squat lower”</h3><p>Watch the hips as the reference performer squats. The character on the road sinks lower in the edit and holds the squat as the reference begins to rise.</p></header>
+            <header class="case-heading"><h3 id="squat-instruction">“Squat lower”</h3></header>
             <div class="scene-comparison" data-entry-frame="47">
-              <div class="scene-group"><span>Inputs</span></div>
               <div class="scene-group scene-outputs"><span>EditAnimate outputs</span></div>
-                <figure class="scene-photo"><figcaption>Character photo</figcaption>
-                  <img src="assets/examples/squat-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="Person standing on a forest road"></figure>
-                <figure class="scene-ref"><figcaption>Reference video</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-075.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A performer squats and starts to rise in a snowy park."></video>
-                    <img src="assets/posters/video-075.webp" width="832" height="480" loading="lazy" decoding="async" alt="A performer squats and starts to rise in a snowy park.">
-                  </div>
-                </figure>
-                <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-074.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Copy. The character on the road squats and rises with the reference performer."></video>
+              <figure class="scene-copy"><figcaption>Copy the reference</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-074.mp4" data-compact-src="assets/examples/mobile/video-074.mp4" data-role="copy" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Copy. The character on the road squats and rises with the reference performer."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-074.webp">
                     <img src="assets/posters/video-074.webp" width="832" height="480" loading="lazy" decoding="async" alt="Copy. The character on the road squats and rises with the reference performer.">
-                  </div>
-                </figure>
-                <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
-                  <div class="clip-preview">
-                    <video data-src="supplement/media/video-076.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Edit. The character lowers the hips farther and stays low as the reference rises."></video>
+                  </picture>
+                </div>
+              </figure>
+              <figure class="scene-edit"><figcaption>Follow the instruction</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-076.mp4" data-compact-src="assets/examples/mobile/video-076.mp4" data-role="edit" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="Edit. The character lowers the hips farther and stays low as the reference rises."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-076.webp">
                     <img src="assets/posters/video-076.webp" width="832" height="480" loading="lazy" decoding="async" alt="Edit. The character lowers the hips farther and stays low as the reference rises.">
-                  </div>
-                </figure>
+                  </picture>
+                </div>
+              </figure>
+              <div class="scene-group"><span>Inputs</span></div>
+              <figure class="scene-photo"><figcaption>Character photo</figcaption>
+                <picture>
+                  <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/squat-input.webp">
+                  <img src="assets/examples/squat-input.webp" width="832" height="480" loading="lazy" decoding="async" alt="Person standing on a forest road">
+                </picture></figure>
+              <figure class="scene-ref"><figcaption>Reference video</figcaption>
+                <div class="clip-preview">
+                  <video data-src="supplement/media/video-075.mp4" data-compact-src="assets/examples/mobile/video-075.mp4" data-role="ref" width="832" height="480" muted playsinline loop disablepictureinpicture disableremoteplayback preload="none" aria-hidden="true" aria-label="A performer squats and starts to rise in a snowy park."></video>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/posters/mobile/video-075.webp">
+                    <img src="assets/posters/video-075.webp" width="832" height="480" loading="lazy" decoding="async" alt="A performer squats and starts to rise in a snowy park.">
+                  </picture>
+                </div>
+              </figure>
             </div>
+            <p class="case-note">Watch the hips as the reference performer squats. The character on the road sinks lower in the edit and holds the squat as the reference begins to rise.</p>
           <noscript><p class="static-links">Open clips · <a href="supplement/media/video-075.mp4">Reference video</a> · <a href="supplement/media/video-074.mp4">Copy the reference</a> · <a href="supplement/media/video-076.mp4">Follow the instruction</a></p></noscript>
           </div>
         </div>

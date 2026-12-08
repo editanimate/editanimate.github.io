@@ -1,6 +1,7 @@
 "use strict";
 
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const compactComparisons = matchMedia("(max-width: 480px)");
 const teaser = document.querySelector("#teaser-video");
 if (matchMedia("(max-width: 760px)").matches || navigator.connection?.saveData) {
   teaser.src = teaser.dataset.compactSrc;
@@ -11,6 +12,7 @@ const chapterButtons = [...document.querySelectorAll(".chapters button")];
 let firstFilmLoad;
 let filmCue;
 let pendingFilmPause;
+let filmStartTime = null;
 
 async function loadFilmMetadata(newSource = false) {
   if (!newSource && !teaser.error && teaser.readyState >= HTMLMediaElement.HAVE_METADATA) return;
@@ -63,6 +65,7 @@ async function playFilm(time) {
   filmCue?.abort();
   filmCue = new AbortController();
   const {signal} = filmCue;
+  filmStartTime = null;
   filmStatus.hidden = false;
   filmStatus.textContent = "Loading film…";
   try {
@@ -79,14 +82,22 @@ async function playFilm(time) {
     await firstFilmLoad;
     if (signal.aborted) return;
     if (time != null && teaser.currentTime !== time) teaser.currentTime = time;
+    filmStartTime = teaser.currentTime;
     if (teaser.seeking) {
       await waitForFilmEvent("seeked", signal);
       if (signal.aborted) return;
     }
+    if (typeof teaser.requestVideoFrameCallback === "function") {
+      const frame = teaser.requestVideoFrameCallback(() => {
+        if (!signal.aborted && filmStartTime !== null) showPlayingFilm();
+      });
+      signal.addEventListener("abort", () => teaser.cancelVideoFrameCallback(frame), {once: true});
+    }
     await teaser.play();
-    if (!signal.aborted) filmStatus.hidden = true;
+    if (!signal.aborted) showPlayingFilm();
   } catch (error) {
     if (signal.aborted || error?.name === "AbortError") return;
+    filmStartTime = null;
     firstFilmLoad = null;
     filmStatus.textContent = "Playback paused. Press play to retry.";
   }
@@ -109,20 +120,27 @@ chapterButtons.forEach(button => button.addEventListener("click", () => {
   }
   playFilm(Number(button.dataset.time));
 }));
-teaser.addEventListener("playing", () => {
+function showPlayingFilm() {
+  if (teaser.paused || teaser.seeking || teaser.error) return;
+  filmStartTime = null;
   teaser.controls = true;
   if (document.activeElement === posterPlay) teaser.focus({preventScroll: true});
   posterPlay.hidden = true;
   filmStatus.hidden = true;
-});
+  filmStatus.textContent = "";
+}
+teaser.addEventListener("playing", showPlayingFilm);
 teaser.addEventListener("error", () => {
   if (!teaser.hasAttribute("src")) return;
+  filmStartTime = null;
   firstFilmLoad = null;
   filmStatus.hidden = false;
   posterPlay.hidden = false;
   filmStatus.textContent = "Video unavailable. Press play to retry.";
 });
 teaser.addEventListener("timeupdate", () => {
+  // WebKit can advance after a seek before it emits playing or settles play().
+  if (filmStartTime !== null && !filmCue.signal.aborted && teaser.currentTime > filmStartTime) showPlayingFilm();
   const active = chapterButtons.filter(button => Number(button.dataset.time) <= teaser.currentTime).pop();
   for (const button of chapterButtons) {
     if (button === active) button.setAttribute("aria-current", "true");
@@ -158,9 +176,11 @@ class FigurePlayback {
       }
     }, {threshold: [0, 0.15]});
     this.button.addEventListener("click", () => {
+      const stop = this.intent && this.visible && !this.failed && teaser.paused;
+      if (stop && this.videos.some(video => video.hasAttribute("aria-hidden"))) this.releaseVideos();
       if (this.failed) this.select(this.target, this.videos, this.entryTime);
-      this.status.textContent = "";
-      this.intent = !this.intent;
+      this.notice = "";
+      this.intent = !stop;
       this.update();
     });
     reducedMotion.addEventListener("change", () => {
@@ -174,9 +194,17 @@ class FigurePlayback {
   }
 
   renderButton() {
-    const action = this.intent ? "Pause" : "Play";
+    const active = this.intent && this.visible && !this.failed && !document.hidden && teaser.paused;
+    const loading = active && this.videos.some(video => video.paused || video.hasAttribute("aria-hidden"));
+    const action = loading ? "Cancel" : active ? "Pause" : "Play";
+    const loadingText = this.videos.length > 1 ? "Loading clips…" : "Loading video…";
+    const message = loading ? loadingText : this.notice || "";
+    if (this.status.textContent !== message) this.status.textContent = message;
+    // Keep a manually started load cancellable without moving keyboard focus.
+    this.button.hidden = Boolean(loading) && document.activeElement !== this.button;
+    this.button.querySelector("svg").toggleAttribute("hidden", Boolean(loading));
     this.button.querySelector("span").textContent = action;
-    this.button.querySelector("use").setAttribute("href", this.intent ? "#i-pause" : "#i-play");
+    this.button.querySelector("use").setAttribute("href", action === "Pause" ? "#i-pause" : "#i-play");
     this.button.setAttribute("aria-label", action + " " + this.label);
   }
 
@@ -201,10 +229,11 @@ class FigurePlayback {
     this.releaseVideos();
     this.target = target;
     this.videos = videos;
+    this.outputPreviews = [...target.querySelectorAll(".scene-copy img, .scene-edit img")];
     this.entryTime = entryTime;
     this.visible = false;
     this.failed = false;
-    this.status.textContent = "";
+    this.notice = "";
     this.observer.observe(target);
     this.renderButton();
   }
@@ -213,12 +242,19 @@ class FigurePlayback {
     this.request = new AbortController();
     const {signal} = this.request;
     const group = this.videos;
+    // Give the visible comparison its still frames before its videos share the connection.
+    await Promise.all(this.outputPreviews.map(image => {
+      image.fetchPriority = "high";
+      image.loading = "eager";
+      return image.decode().catch(() => {});
+    }));
+    if (signal.aborted) return;
     const fail = event => {
       if (signal.aborted) return;
       event.currentTarget.setAttribute("aria-hidden", "true");
       this.failed = true;
       this.intent = false;
-      this.status.textContent = "Video unavailable. Press Play to retry.";
+      this.notice = "Video unavailable. Press Play to retry.";
       this.update();
     };
     for (const video of group) {
@@ -228,7 +264,9 @@ class FigurePlayback {
       // Mobile players can clear their native poster while play() is still waiting for data.
       video.addEventListener("playing", () => {
         const reveal = () => {
-          if (!signal.aborted && !video.error) video.removeAttribute("aria-hidden");
+          if (signal.aborted || video.error) return;
+          video.removeAttribute("aria-hidden");
+          this.renderButton();
         };
         if (typeof video.requestVideoFrameCallback === "function") {
           const frame = video.requestVideoFrameCallback(reveal);
@@ -239,9 +277,13 @@ class FigurePlayback {
       }, {once: true, signal});
       video.addEventListener("error", fail, {signal});
     }
-    if (group.length > 1) group[0].addEventListener("timeupdate", () => this.align(), {signal});
+    group[0].addEventListener("timeupdate", () => {
+      if (group.length > 1) this.align();
+      if (this.button.hidden && group.every(video => !video.paused && !video.hasAttribute("aria-hidden"))) this.renderButton();
+    }, {signal});
     await Promise.all(group.map(async video => {
-      const url = group.length === 1 ? video.dataset.src : await playableUrl(video.dataset.src, signal);
+      const src = compactComparisons.matches && video.dataset.compactSrc ? video.dataset.compactSrc : video.dataset.src;
+      const url = group.length === 1 ? src : await playableUrl(src, signal);
       if (signal.aborted) { releaseUrl(url); return; }
       video.muted = true;
       video.loop = true;
@@ -275,10 +317,12 @@ class FigurePlayback {
     if (this.playing || !this.sourcesReady) return;
     this.playing = true;
     const {signal} = this.request;
-    Promise.all(this.videos.map(video => video.play())).catch(error => {
+    Promise.all(this.videos.map(video => video.play())).then(() => {
+      if (!signal.aborted) this.renderButton();
+    }).catch(error => {
       if (signal.aborted || error.name === "AbortError") return;
       this.intent = false;
-      this.status.textContent = "Press Play to resume.";
+      this.notice = "Press Play to resume.";
       this.update();
     });
   }
@@ -295,11 +339,15 @@ const motionEdits = Array.from(examples.querySelectorAll('[role="tab"]'), tab =>
   panel.append(tools);
   const label = tab.textContent.trim() + " comparison";
   const player = new FigurePlayback(tools.querySelector(".playback-controls"), label, {releaseOffscreen: true});
+  const outputLabel = scene.querySelector(".scene-outputs") || scene.querySelector(".scene-edit figcaption");
+  outputLabel.append(player.status);
   return {scene, tools, player};
 });
 
 function prepareExample({scene, player}) {
-  player.select(scene, [...scene.querySelectorAll("video")], Number(scene.dataset.entryFrame) / 24);
+  const reference = scene.querySelector(".scene-ref video");
+  const outputs = scene.querySelectorAll(".scene-copy video, .scene-edit video");
+  player.select(scene, [reference, ...outputs], Number(scene.dataset.entryFrame) / 24);
 }
 
 let desktopExample;

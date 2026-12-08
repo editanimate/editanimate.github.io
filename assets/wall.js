@@ -4,7 +4,7 @@
   const title = reel.querySelector("#reel-title");
   const position = reel.querySelector("#reel-position");
   const paging = reel.querySelector(".reel-paging");
-  const player = new FigurePlayback(reel.querySelector(".playback-controls"), "featured comparison");
+  const player = new FigurePlayback(reel.querySelector(".playback-controls"), "featured comparison", {releaseOffscreen: true});
   let index = 0;
 
   function show(next) {
