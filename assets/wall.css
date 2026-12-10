@@ -45,7 +45,8 @@
 }
 .keep { white-space: nowrap; }
 .masthead .lede { margin-top: 16px; max-width: 43ch; color: #dbd5e0; font-size: clamp(15px, 1.14vw, 18px); line-height: 1.55; }
-.hero-actions { grid-area: actions; align-self: start; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; margin-top: 26px; }
+.hero-actions { grid-area: actions; align-self: start; display: grid; grid-template-columns: auto auto; justify-content: start; justify-items: start; align-items: center; gap: 2px 20px; margin-top: 26px; }
+.hero-actions a.hero-paper-link { grid-column: 1 / -1; min-width: 44px; min-height: 32px; color: #e4d8ff; text-decoration: underline; text-decoration-color: #9a8dae; text-underline-offset: 3px; }
 .masthead .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   border: 1px solid #e5dcfb; border-radius: 6px; min-height: 44px;
@@ -107,14 +108,15 @@
 @media (max-width: 940px) and (min-width: 721px) {
   .hero-layout { grid-template-columns: minmax(0, .94fr) minmax(0, 1.08fr); gap: 22px; }
   .masthead h1 { font-size: clamp(55px, 7vw, 70px); }
-  .hero-actions { gap: 8px 12px; }
+  .hero-actions { column-gap: 12px; margin-top: 0; }
 }
 @media (max-width: 720px) {
-  .hero-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "reel" "actions"; gap: 10px; padding-block: 16px; }
+  .hero-layout { grid-template-columns: minmax(0,1fr); grid-template-areas: "copy" "reel" "actions"; gap: 6px; padding-block: 8px 4px; }
   .masthead h1 { font-size: clamp(55px, 11.8vw, 78px); }
   .paper-title { margin-top: 8px; font-size: clamp(18px, 4vw, 21px); }
   .masthead .lede { margin-top: 8px; max-width: 51ch; font-size: 15px; }
-  .hero-actions { margin: 0; gap: 6px 14px; }
+  .hero-actions { margin: 0; gap: 0 14px; }
+  .hero-actions a.hero-paper-link { min-height: 28px; }
   .reel-labels span { padding: 5px 8px; }
 }
 @container (max-width: 520px) {
@@ -130,7 +132,6 @@
 }
 .masthead h1 span { margin-inline-start: .02em; }
 @media (max-width: 370px) {
-  .hero-actions { column-gap: 8px; }
   .reel-bar { padding-inline: 4px; column-gap: 3px; }
   .reel-bar .playback-controls { gap: 3px; }
   .reel-bar .motion-toggle { padding-inline: 6px; }
