@@ -23,8 +23,24 @@
   <meta property="og:image:alt" content="EditAnimate compares the same character swinging a leg with arms extended and with hands at the hips.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/reel/tunnel/mobile/copy.webp" media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/reel/tunnel/mobile/hips.webp" media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" fetchpriority="high">
+  <script>
+    if (matchMedia('(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)').matches) {
+      let posters = [];
+      if (['', '#top', '#main'].includes(location.hash)) {
+        posters = ['assets/reel/tunnel/mobile/copy.webp', 'assets/reel/tunnel/mobile/hips.webp'];
+      } else if (['#examples', '#bridge-example'].includes(location.hash)) {
+        posters = ['assets/posters/mobile/video-055.webp', 'assets/posters/mobile/video-058.webp'];
+      }
+      for (const href of posters) {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = href;
+        link.setAttribute('fetchpriority', 'high');
+        document.head.append(link);
+      }
+    }
+  </script>
   <link rel="preload" href="assets/fonts/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/site.css?v=17">
   <link rel="stylesheet" href="assets/benchmark.css?v=10">
