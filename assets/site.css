@@ -39,8 +39,8 @@ img, video { max-width: 100%; display: block; }
 .nav-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 5px 1px 5px 12px; border: 0; background: transparent; font-size: 14px; font-weight: 600; }
 .nav-toggle .icon { width: 15px; }
 .nav-toggle[aria-expanded="true"] .icon { transform: rotate(180deg); }
-.hero-film-link { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 14px; }
-.hero-film-link span { color: #d6cbe7; font: 12px/1 var(--mono); }
+.hero-actions a:not(.button) { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 550; }
+.hero-actions a:not(.button):is(:hover, :focus-visible) { color: #dbccff; text-decoration: underline; text-underline-offset: 3px; }
 .kicker, .micro { font: 600 11px/1.4 var(--mono); letter-spacing: .095em; text-transform: uppercase; }
 .kicker { color: var(--violet-ink); display: flex; align-items: center; gap: 10px; }
 .kicker::before { content: ""; width: 24px; height: 2px; background: var(--violet); }

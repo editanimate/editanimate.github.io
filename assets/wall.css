@@ -52,7 +52,6 @@
   padding: 10px 16px; color: #261f32; background: #ede6ff; font-size: 14px; font-weight: 650;
 }
 .masthead .button:hover { color: #21192c; background: #fff; }
-.hero-film-link { font-weight: 550; }
 .masthead :is(button, a):focus-visible { outline-color: #dfceff; }
 .motion-reel {
   background: #2c2834; border: 1px solid #5b5364; border-radius: 10px;
@@ -131,6 +130,7 @@
 }
 .masthead h1 span { margin-inline-start: .02em; }
 @media (max-width: 370px) {
+  .hero-actions { column-gap: 8px; }
   .reel-bar { padding-inline: 4px; column-gap: 3px; }
   .reel-bar .playback-controls { gap: 3px; }
   .reel-bar .motion-toggle { padding-inline: 6px; }
