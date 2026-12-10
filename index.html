@@ -27,7 +27,7 @@
     if (matchMedia('(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)').matches) {
       let posters = [];
       if (['', '#top', '#main'].includes(location.hash)) {
-        posters = ['assets/reel/tunnel/mobile/copy.webp', 'assets/reel/tunnel/mobile/hips.webp'];
+        posters = ['assets/reel/tunnel/mobile/copy.webp?v=2', 'assets/reel/tunnel/mobile/hips.webp?v=2'];
       } else if (['#examples', '#bridge-example'].includes(location.hash)) {
         posters = ['assets/posters/mobile/video-055.webp', 'assets/posters/mobile/video-058.webp'];
       }
@@ -46,10 +46,10 @@
   <link rel="stylesheet" href="assets/benchmark.css?v=10">
   <script defer src="assets/case-cards.js?v=10"></script>
   <script defer src="assets/media-url.js?v=1"></script>
-  <script defer src="assets/site.js?v=17"></script>
+  <script defer src="assets/site.js?v=18"></script>
   <script defer src="assets/findings.js?v=10"></script>
-  <link rel="stylesheet" href="assets/wall.css?v=13">
-  <script defer src="assets/wall.js?v=11"></script>
+  <link rel="stylesheet" href="assets/wall.css?v=14">
+  <script defer src="assets/wall.js?v=12"></script>
   <link rel="stylesheet" href="assets/method.css?v=10">
   <script defer src="assets/method.js?v=10"></script>
   <link rel="stylesheet" href="assets/applications.css?v=9">
@@ -93,7 +93,7 @@
       <figure class="motion-reel" aria-label="Character animation from a photo and a motion reference">
         <figcaption class="sr-only" id="reel-title" aria-live="polite">Tunnel dance. Copy the arm movements or keep both hands on the hips.</figcaption>
         <div class="reel-stage">
-          <div class="reel-slide reel-intro" data-title="Tunnel dance. Copy the arm movements or keep both hands on the hips." data-entry-frame="12">
+          <div class="reel-slide reel-intro" data-title="Tunnel dance. Copy the arm movements or keep both hands on the hips." data-entry-frame="0">
             <div class="reel-inputs">
               <figure class="reel-input">
                 <figcaption>Character photo</figcaption>
@@ -103,33 +103,30 @@
               <figure class="reel-input">
                 <figcaption>Reference video</figcaption>
                 <div class="clip-preview">
-                  <video data-src="assets/reel/tunnel/reference.mp4" width="320" height="176" muted playsinline loop preload="none" aria-hidden="true" aria-label="A dancer in plaid lifts his hands to his shoulders, crosses his feet and turns sideways."></video>
-                  <img src="assets/reel/tunnel/reference.webp" width="320" height="176" alt="The reference dancer stands with both hands raised beside his shoulders.">
+                  <video data-src="assets/reel/tunnel/reference.mp4?v=2" width="320" height="176" muted playsinline loop preload="none" aria-hidden="true" aria-label="A dancer in plaid lifts his hands to his shoulders, crosses his feet and turns sideways."></video>
+                  <img src="assets/reel/tunnel/reference.webp?v=2" width="320" height="176" alt="The dancer in plaid faces the camera with both arms held forward.">
                 </div>
               </figure>
             </div>
-            <div class="reel-results">
-              <figure class="reel-output">
-                <figcaption><span class="reel-key">Generated copy</span><q>perform the motion shown in the reference</q></figcaption>
-                <div class="clip-preview">
-                  <video data-src="assets/reel/tunnel/copy.mp4" data-compact-src="assets/reel/tunnel/mobile/copy.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The woman lifts and sweeps her arms with the reference dancer as she steps and turns."></video>
+            <figure class="reel-pair">
+              <figcaption class="reel-results">
+                <div class="reel-output"><span class="reel-key"><span class="reel-role">Generated copy</span><span class="reel-side">Left<span class="reel-side-role"> · Copy</span></span></span><q>Perform the motion in the reference</q></div>
+                <div class="reel-output"><span class="reel-key"><span class="reel-role">Generated edit</span><span class="reel-side">Right<span class="reel-side-role"> · Edit</span></span></span><q>Keep your hands resting on your hips</q></div>
+              </figcaption>
+              <div class="clip-preview">
+                <video data-clock data-src="assets/reel/tunnel/comparison.mp4?v=2" data-compact-src="assets/reel/tunnel/mobile/comparison.mp4?v=2" width="1664" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="Both views start with her arms at her sides. On the left she lifts her arms with the dancer. On the right she places her hands on her hips as she follows the steps."></video>
+                <div class="reel-pair-posters">
                   <picture>
-                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/reel/tunnel/mobile/copy.webp">
-                    <img src="assets/reel/tunnel/copy.webp" width="624" height="360" fetchpriority="high" decoding="async" alt="The woman in gray has both hands raised near her shoulders.">
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/reel/tunnel/mobile/copy.webp?v=2">
+                    <img src="assets/reel/tunnel/copy.webp?v=2" width="624" height="360" fetchpriority="high" decoding="async" alt="Left output, first frame. The woman faces the camera, arms down.">
+                  </picture>
+                  <picture>
+                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/reel/tunnel/mobile/hips.webp?v=2">
+                    <img src="assets/reel/tunnel/hips.webp?v=2" width="624" height="360" fetchpriority="high" decoding="async" alt="Right output, first frame. She starts in the same arms-down stance.">
                   </picture>
                 </div>
-              </figure>
-              <figure class="reel-output">
-                <figcaption><span class="reel-key">Generated edit</span><q>Keep your hands resting on your hips the entire time.</q></figcaption>
-                <div class="clip-preview">
-                  <video data-src="assets/reel/tunnel/hips.mp4" data-compact-src="assets/reel/tunnel/mobile/hips.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The same woman follows the steps and turns with both hands on her hips."></video>
-                  <picture>
-                    <source media="(max-width: 760px), (pointer: coarse) and (orientation: landscape) and (max-height: 540px)" srcset="assets/reel/tunnel/mobile/hips.webp">
-                    <img src="assets/reel/tunnel/hips.webp" width="624" height="360" fetchpriority="high" decoding="async" alt="The woman has the same wide stance with both hands on her hips.">
-                  </picture>
-                </div>
-              </figure>
-            </div>
+              </div>
+            </figure>
           </div>
           <div class="reel-slide" hidden data-title="Squat lower" data-entry-frame="47">
             <div class="reel-inputs">
@@ -148,7 +145,7 @@
             </div>
             <div class="reel-results">
               <figure class="reel-output">
-                <figcaption><span class="reel-key">Generated copy</span><q>perform the motion shown in the reference</q></figcaption>
+                <figcaption><span class="reel-key"><span class="reel-role">Generated copy</span><span class="reel-side">Left<span class="reel-side-role"> · Copy</span></span></span><q>Perform the motion in the reference</q></figcaption>
                 <div class="clip-preview">
                   <video data-src="supplement/media/video-074.mp4" data-compact-src="assets/examples/mobile/video-074.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The character on the road squats and begins to rise with the reference performer."></video>
                   <picture>
@@ -158,7 +155,7 @@
                 </div>
               </figure>
               <figure class="reel-output">
-                <figcaption><span class="reel-key">Generated edit</span><q>squat lower</q></figcaption>
+                <figcaption><span class="reel-key"><span class="reel-role">Generated edit</span><span class="reel-side">Right<span class="reel-side-role"> · Edit</span></span></span><q>squat lower</q></figcaption>
                 <div class="clip-preview">
                   <video data-src="supplement/media/video-076.mp4" data-compact-src="assets/examples/mobile/video-076.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The same character sinks deeper and stays low as the reference performer starts to rise."></video>
                   <picture>
@@ -184,16 +181,16 @@
                 </div>
               </figure>
             </div>
-            <div class="reel-results">
+            <div class="reel-results performer-prompts">
               <figure class="reel-output">
-                <figcaption><span class="reel-key">Generated motion</span><q>the person on the <strong>left</strong> performs the motion</q></figcaption>
+                <figcaption><span class="reel-key"><span class="reel-role">Generated motion</span><span class="reel-side">Left</span></span><q>the person on the <strong>left</strong> performs the motion</q></figcaption>
                 <div class="clip-preview">
                   <video data-src="supplement/media/video-336.mp4" data-compact-src="assets/examples/mobile/video-336.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The woman on the left steps wide and leans while the man stands beside her."></video>
                   <img src="assets/reel/ensemble-left.webp" width="520" height="300" loading="lazy" decoding="async" alt="The woman on the left steps wide and leans while the man stands beside her.">
                 </div>
               </figure>
               <figure class="reel-output">
-                <figcaption><span class="reel-key">Generated motion</span><q>the person on the <strong>right</strong> performs the motion</q></figcaption>
+                <figcaption><span class="reel-key"><span class="reel-role">Generated motion</span><span class="reel-side">Right</span></span><q>the person on the <strong>right</strong> performs the motion</q></figcaption>
                 <div class="clip-preview">
                   <video data-src="supplement/media/video-338.mp4" data-compact-src="assets/examples/mobile/video-338.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The man on the right steps wide and leans while the woman stands beside him."></video>
                   <img src="assets/reel/ensemble-right.webp" width="520" height="300" loading="lazy" decoding="async" alt="The man on the right steps wide and leans while the woman stands beside him.">
@@ -218,7 +215,7 @@
             </div>
             <div class="reel-results">
               <figure class="reel-output">
-                <figcaption><span class="reel-key">Generated copy</span><q>perform the motion shown in the reference</q></figcaption>
+                <figcaption><span class="reel-key"><span class="reel-role">Generated copy</span><span class="reel-side">Left<span class="reel-side-role"> · Copy</span></span></span><q>Perform the motion in the reference</q></figcaption>
                 <div class="clip-preview">
                   <video data-src="supplement/media/video-055.mp4" data-compact-src="assets/examples/mobile/video-055.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The man in yellow copies the leg swing and stretches an arm out for balance."></video>
                   <picture>
@@ -228,7 +225,7 @@
                 </div>
               </figure>
               <figure class="reel-output">
-                <figcaption><span class="reel-key">Generated edit</span><q>keep your hands resting on your hips the entire time</q></figcaption>
+                <figcaption><span class="reel-key"><span class="reel-role">Generated edit</span><span class="reel-side">Right<span class="reel-side-role"> · Edit</span></span></span><q>Keep your hands resting on your hips</q></figcaption>
                 <div class="clip-preview">
                   <video data-src="supplement/media/video-058.mp4" data-compact-src="assets/examples/mobile/video-058.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The same man swings his leg with both hands resting on his hips."></video>
                   <picture>
@@ -270,7 +267,7 @@
             </div>
             <div class="reel-results">
               <figure class="reel-output">
-                <figcaption><span class="reel-key">Generated copy</span><q>perform the motion shown in the reference</q></figcaption>
+                <figcaption><span class="reel-key"><span class="reel-role">Generated copy</span><span class="reel-side">Left<span class="reel-side-role"> · Copy</span></span></span><q>Perform the motion in the reference</q></figcaption>
                 <div class="clip-preview">
                   <video data-src="supplement/media/video-077.mp4" data-compact-src="assets/examples/mobile/video-077.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The walker heads down the road at the pace of the beach reference."></video>
                   <picture>
@@ -280,7 +277,7 @@
                 </div>
               </figure>
               <figure class="reel-output">
-                <figcaption><span class="reel-key">Generated edit</span><q>do it faster and walk farther</q></figcaption>
+                <figcaption><span class="reel-key"><span class="reel-role">Generated edit</span><span class="reel-side">Right<span class="reel-side-role"> · Edit</span></span></span><q>do it faster and walk farther</q></figcaption>
                 <div class="clip-preview">
                   <video data-src="supplement/media/video-079.mp4" data-compact-src="assets/examples/mobile/video-079.mp4" width="832" height="480" muted playsinline loop preload="none" aria-hidden="true" aria-label="The same walker takes quicker steps and travels farther down the road."></video>
                   <picture>
@@ -339,7 +336,7 @@
             <button type="button" class="motion-toggle"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Play</span></button>
             <span class="play-status" role="status"></span>
           </div>
-          <noscript><a href="assets/reel/tunnel/reference.mp4">Play reference</a> · <a href="assets/reel/tunnel/comparison.mp4">Play both outputs</a></noscript>
+          <noscript><a href="assets/reel/tunnel/reference.mp4?v=2">Play reference</a> · <a href="assets/reel/tunnel/comparison.mp4?v=2">Play both outputs</a></noscript>
           <div class="reel-paging" hidden>
             <button type="button" data-step="-1" aria-label="Previous comparison"><svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></button>
             <span id="reel-position" aria-label="Comparison 1 of 9">1 / 9</span>
@@ -350,7 +347,7 @@
       <div class="hero-actions">
         <a class="button" href="#examples">Explore edits <span aria-hidden="true">↓</span></a>
         <a class="hero-film-link" href="#teaser">Watch teaser</a>
-        <a class="hero-paper-link" href="https://arxiv.org/abs/2612.15464" target="_blank" rel="noopener" aria-label="Read the paper on arXiv">arXiv</a>
+        <a class="hero-paper-link" href="https://arxiv.org/abs/2612.15464" target="_blank" rel="noopener" aria-label="Read the paper on arXiv"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>arXiv</a>
       </div>
       </div>
     </section>

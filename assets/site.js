@@ -157,8 +157,9 @@ new IntersectionObserver(([entry]) => {
 
 // A figure can be one composite film or several clips sharing a reference clock.
 class FigurePlayback {
-  constructor(controls, label, {releaseOffscreen = false} = {}) {
+  constructor(controls, label, {releaseOffscreen = false, loopTogether = false} = {}) {
     this.label = label;
+    this.loopTogether = loopTogether;
     this.button = controls.querySelector("button");
     this.status = controls.querySelector('[role="status"]');
     this.intent = !reducedMotion.matches && !navigator.connection?.saveData;
@@ -281,12 +282,22 @@ class FigurePlayback {
       if (group.length > 1) this.align();
       if (this.button.hidden && group.every(video => !video.paused && !video.hasAttribute("aria-hidden"))) this.renderButton();
     }, {signal});
+    if (this.loopTogether) {
+      group[0].addEventListener("ended", () => {
+        this.playing = false;
+        for (const video of group) {
+          video.pause();
+          video.currentTime = 0;
+        }
+        this.update();
+      }, {signal});
+    }
     await Promise.all(group.map(async video => {
       const src = compactComparisons.matches && video.dataset.compactSrc ? video.dataset.compactSrc : video.dataset.src;
       const url = group.length === 1 ? src : await playableUrl(src, signal);
       if (signal.aborted) { releaseUrl(url); return; }
       video.muted = true;
-      video.loop = true;
+      video.loop = !this.loopTogether;
       video.preload = "auto";
       video.src = url;
     }));
