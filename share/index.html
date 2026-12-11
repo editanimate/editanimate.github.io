@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EditAnimate videos</title>
+  <meta name="description" content="Watch and download the EditAnimate teaser, cliff comparison, instruction contrast example, and ridge comparison.">
+  <link rel="canonical" href="https://editanimate.github.io/share/">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://editanimate.github.io/share/">
+  <meta property="og:title" content="EditAnimate videos">
+  <meta property="og:description" content="Animate a character photo from a reference video and edit the motion with a text instruction.">
+  <meta property="og:image" content="https://editanimate.github.io/assets/social-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    @font-face {
+      font-family: "DM Sans";
+      src: url("../assets/fonts/dm-sans-normal.woff2") format("woff2");
+      font-weight: 100 900;
+      font-display: swap;
+    }
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #faf9f6; color: #25242b; font: 16px/1.45 "DM Sans", system-ui, sans-serif; }
+    main { max-width: 1100px; margin: 0 auto; padding: clamp(22px, 4vw, 54px) clamp(16px, 4vw, 44px); }
+    header, .heading, .actions { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px 16px; }
+    header, .heading { justify-content: space-between; }
+    header { border-bottom: 1px solid #cbc8c3; padding-bottom: 15px; margin-bottom: 28px; }
+    h1, h2 { margin: 0; line-height: 1.15; letter-spacing: -.035em; }
+    h1 { font-size: clamp(30px, 4.6vw, 54px); font-weight: 630; }
+    h2 { font-size: clamp(19px, 2.5vw, 25px); font-weight: 590; }
+    a, button { color: #4b418c; text-underline-offset: 3px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid #6851ad; outline-offset: 4px; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 26px; }
+    .heading { margin-bottom: 8px; }
+    .duration { font-size: 14px; color: #615e69; font-variant-numeric: tabular-nums; }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #f6f4ef; }
+    .actions { margin-top: 8px; font-size: 14px; }
+    button { background: none; border: 0; padding: 0; font: inherit; text-decoration: underline; cursor: pointer; }
+    @media (max-width: 700px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>EditAnimate videos</h1>
+      <a href="../">Project website</a>
+    </header>
+    <div class="grid">
+      <section aria-labelledby="teaser-title">
+        <div class="heading"><h2 id="teaser-title">Full teaser</h2><span class="duration">47 s</span></div>
+        <video id="teaser" width="1920" height="1080" src="teaser.mp4" poster="../assets/posters/teaser.webp" controls playsinline preload="none" aria-labelledby="teaser-title">
+          <track kind="captions" src="../assets/media/teaser.en.vtt" srclang="en" label="English">
+          <track kind="chapters" src="../assets/media/teaser.chapters.en.vtt" srclang="en" label="Chapters">
+        </video>
+        <div class="actions"><a href="teaser.mp4" download="EditAnimate-teaser.mp4">Download MP4</a></div>
+      </section>
+      <section aria-labelledby="cliff-title">
+        <div class="heading"><h2 id="cliff-title">Walk backwards on a cliff</h2><span class="duration">4.5 s</span></div>
+        <video id="cliff" width="800" height="450" src="cliff.mp4" poster="cliff.jpg" controls playsinline muted loop preload="none" aria-label="SCAIL-2 steps beyond the cliff edge. EditAnimate backs along the trail."></video>
+        <div class="actions">
+          <button type="button" aria-controls="cliff" hidden>Play clip</button>
+          <a href="cliff.mp4" download="EditAnimate-cliff.mp4">Download MP4</a>
+        </div>
+      </section>
+      <section aria-labelledby="method-title">
+        <div class="heading"><h2 id="method-title">Instruction contrast</h2><span class="duration">5 s</span></div>
+        <video id="method" width="512" height="288" src="method.mp4" poster="method.png" controls playsinline muted loop preload="none" aria-label="Compare Copy motion and Look up under two training conditions. Edit success rises from 54% to 87% with instruction contrast."></video>
+        <div class="actions">
+          <button type="button" aria-controls="method" hidden>Play clip</button>
+          <a href="method.mp4" download="EditAnimate-method.mp4">Download MP4</a>
+          <a href="method.png" download="EditAnimate-method.png">Download PNG</a>
+        </div>
+      </section>
+      <section aria-labelledby="ridge-title">
+        <div class="heading"><h2 id="ridge-title">Who dances on the ridge?</h2><span class="duration">4.7 s</span></div>
+        <video id="ridge" width="800" height="450" src="ridge.mp4" poster="ridge.jpg" controls playsinline muted loop preload="none" aria-label="MiniMax H3 adds a dancer in the middle of the ridge. EditAnimate moves the hiker on the right."></video>
+        <div class="actions">
+          <button type="button" aria-controls="ridge" hidden>Play clip</button>
+          <a href="ridge.mp4" download="EditAnimate-ridge.mp4">Download MP4</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const videos = document.querySelectorAll("video");
+    for (const video of videos) {
+      video.addEventListener("play", () => {
+        for (const other of videos) {
+          if (other !== video && !other.paused) other.pause();
+        }
+      });
+    }
+    // Keep the short comparisons' labels and the method result visible during playback.
+    for (const button of document.querySelectorAll("button[aria-controls]")) {
+      const video = document.getElementById(button.getAttribute("aria-controls"));
+      function toggle() {
+        if (video.paused) {
+          video.play().catch(() => { video.controls = true; button.hidden = true; });
+        } else {
+          video.pause();
+        }
+      }
+      video.controls = false;
+      button.hidden = false;
+      button.addEventListener("click", toggle);
+      video.addEventListener("click", toggle);
+      video.addEventListener("play", () => { button.textContent = "Pause clip"; });
+      video.addEventListener("pause", () => { button.textContent = "Play clip"; });
+    }
+  </script>
+</body>
+</html>
