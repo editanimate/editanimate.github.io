@@ -12,7 +12,7 @@
   background: radial-gradient(ellipse at 70% 100%, #393242, #211e29 72%);
 }
 .hero-layout {
-  /* Fit the extra 44px link and its gap into the space around the text. */
+  /* Fit the social row and its gap into the space around the text. */
   --resource-gap: 8px;
   --reel-inset: calc((44px + var(--resource-gap)) / 2);
   display: grid;
@@ -49,7 +49,8 @@
 .keep { white-space: nowrap; }
 .masthead .lede { margin-top: 16px; max-width: 43ch; color: #dbd5e0; font-size: clamp(15px, 1.14vw, 18px); line-height: 1.55; }
 .hero-actions { grid-area: actions; align-self: start; display: grid; grid-template-columns: auto auto; justify-content: start; justify-items: start; align-items: center; gap: 16px 20px; margin-top: 26px; }
-.hero-resources { grid-column: 1 / -1; display: grid; row-gap: var(--resource-gap); }
+.hero-resources { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, max-content); justify-items: start; gap: var(--resource-gap); }
+.hero-paper-link { grid-column: 1 / -1; }
 .hero-actions .hero-resources a {
   min-width: 98px;
   gap: 8px;
@@ -133,7 +134,8 @@
 
 @media (max-width: 940px) {
   .hero-layout { --reel-inset: 0px; }
-  .hero-resources { display: contents; }
+  .hero-resources { display: flex; min-width: 0; justify-self: stretch; }
+  .hero-actions .hero-resources a { width: 98px; min-width: 0; padding-inline: 10px; justify-content: center; }
 }
 @media (max-width: 940px) and (min-width: 721px) {
   .hero-layout { grid-template-columns: minmax(0, .94fr) minmax(0, 1.08fr); gap: 22px; }
