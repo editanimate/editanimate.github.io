@@ -46,12 +46,14 @@
 .keep { white-space: nowrap; }
 .masthead .lede { margin-top: 16px; max-width: 43ch; color: #dbd5e0; font-size: clamp(15px, 1.14vw, 18px); line-height: 1.55; }
 .hero-actions { grid-area: actions; align-self: start; display: grid; grid-template-columns: auto auto; justify-content: start; justify-items: start; align-items: center; gap: 16px 20px; margin-top: 26px; }
+.hero-resources { grid-column: 1 / -1; display: grid; justify-items: start; row-gap: 4px; }
 .hero-actions a.hero-paper-link {
-  grid-column: 1 / -1; gap: 8px; min-height: 44px; padding: 0 14px;
+  gap: 8px; min-height: 44px; padding: 0 14px;
   color: #eee6ff; border: 1px solid #82768f; border-radius: 999px;
 }
 .hero-actions a.hero-paper-link:is(:hover,:focus-visible) { color: #fff; border-color: #d7c6ff; background: #37313f; text-decoration: none; }
 .hero-paper-link .icon { width: 16px; height: 16px; }
+.hero-actions a.hero-post-link { gap: 8px; padding-inline: 15px; color: #ded7e8; }
 .masthead .button {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   border: 1px solid #e5dcfb; border-radius: 6px; min-height: 44px;
